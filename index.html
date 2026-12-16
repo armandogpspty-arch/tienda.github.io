@@ -1,0 +1,2368 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Autorepuesto MC Tito - Agregar productos</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+<div class="topbar">
+  <span>📞 +507 6370-5353 &nbsp;|&nbsp; ✉️ ventas@mctito.com</span>
+  <span>Envíos a todo Panamá</span>
+</div>
+<header>
+  <div class="marca">
+    <a href="index.html" class="logo-img"><img src="imagenes/logo.png" alt="Logotipo Autorepuesto MC Tito"></a>
+    <div class="marca-texto">
+      <a href="index.html" class="logo"><span>Autorepuesto <b>MC Tito</b></span></a>
+      <div class="redes">
+        <a class="red" href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M13 19v-6h2l.4-2.4H13V9.2c0-.7.2-1.1 1.2-1.1h1.2V5.9c-.4 0-1-.1-1.800-.1-1.800 0-3 1.100-3 3.100v1.700H8.700V13h2v6z" fill="#fff"/></svg></a>
+        <a class="red" href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="6.500" y="6.500" width="11" height="11" rx="3.200" fill="none" stroke="#fff" stroke-width="1.600"/><circle cx="12" cy="12" r="2.700" fill="none" stroke="#fff" stroke-width="1.600"/><circle cx="15.300" cy="8.700" r=".9" fill="#fff"/></svg></a>
+        <a class="red" href="https://wa.me/50763705353" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 5.800a6.200 6.200 0 0 0-5.300 9.400L5.800 18.200l3.100-.8A6.200 6.200 0 1 0 12 5.800z" fill="none" stroke="#fff" stroke-width="1.500" stroke-linejoin="round"/><path d="M9.800 9.300c.2 2 1.900 3.700 3.900 3.900l.9-.9-1.300-.8-.6.5c-.7-.3-1.300-.9-1.600-1.600l.5-.6-.8-1.300z" fill="#fff"/></svg></a>
+        <a class="red" href="https://tiktok.com" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M12.800 6v8.200a2 2 0 1 1-2-2" fill="none" stroke="#fff" stroke-width="1.700" stroke-linecap="round"/><path d="M12.800 6c.2 1.600 1.200 2.600 2.800 2.800" fill="none" stroke="#fff" stroke-width="1.700" stroke-linecap="round"/></svg></a>
+      </div>
+    </div>
+  </div>
+  <div class="menu-cat">
+    <button type="button" class="btn-cat">☰ Categorías</button>
+    <div class="lista-cat"></div>
+  </div>
+  <form id="busquedaInicio" class="busqueda">
+    <input type="text" id="textoInicio" placeholder="Buscar productos..." aria-label="Buscar productos">
+    <button type="submit">🔍</button>
+  </form>
+  <a href="carrito.html" class="carrito-link">🛒 Carrito <span id="contadorCarrito">0</span></a>
+</header>
+<nav>
+  <a href="index.html">Inicio</a>
+  <a href="productos.html">Tienda</a>
+  <a href="productos.html?cat=ofertas">🔥 Ofertas</a>
+  <a href="referencias.html">Referencias</a>
+  <a href="nosotros.html">Nosotros</a>
+  <a href="carrito.html">Mi carrito</a>
+  <a href="contacto.html">Contacto</a>
+</nav>
+<main class="contenedor">
+  <h1>Agregar productos</h1>
+  <div class="dos-columnas">
+    <form id="formProducto" novalidate>
+      <label for="pNombre">Nombre del producto</label>
+      <input type="text" id="pNombre" placeholder="Ej: Monitor 24 pulgadas">
+      <label for="pDescripcion">Descripción</label>
+      <textarea id="pDescripcion" rows="3" placeholder="Describa el producto"></textarea>
+      <label for="pCategoria">Categoría</label>
+      <select id="pCategoria"></select>
+      <label for="pPrecio">Precio (B/.)</label>
+      <input type="number" id="pPrecio" step="0.01" min="0" placeholder="0.00">
+      <label for="pAnterior">Precio anterior (opcional, crea una oferta)</label>
+      <input type="number" id="pAnterior" step="0.01" min="0" placeholder="0.00">
+      <label for="pStock">Cantidad en inventario</label>
+      <input type="number" id="pStock" step="1" min="0" placeholder="Ej: 10">
+
+      <label for="nombreImg">Imagen de la carpeta imagenes/ (solo el nombre del archivo)</label>
+      <input type="text" id="nombreImg" placeholder="Ej: monitor.jpg">
+      <label for="archivoImg">...o elegir una imagen de tu computadora</label>
+      <input type="file" id="archivoImg" accept="image/*">
+      <label for="pIcono">Emoji (se usa si no hay imagen)</label>
+      <input type="text" id="pIcono" maxlength="4" placeholder="📦">
+
+      <div id="erroresProducto" class="errores" role="alert"></div>
+      <button type="submit" class="boton">Agregar producto</button>
+    </form>
+
+    <aside class="resumen-pedido">
+      <h2>Vista previa de la imagen</h2>
+      <div id="vistaPrevia" class="imagen-producto"></div>
+      <h2>Productos agregados</h2>
+      <div id="listaExtras"></div>
+      <h2>Código para guardarlos de forma permanente</h2>
+      <p>Copia este texto y pégalo dentro de <code>productosBase</code> en <code>js/funciones.js</code>.</p>
+      <textarea id="codigoExtras" rows="5" readonly class="codigo"></textarea>
+    </aside>
+  </div>
+  <h2 style="margin-top:36px">Inventario</h2>
+  <p style="margin-bottom:14px">Cambia la cantidad de cualquier producto. Cuando llega a 0 la tienda lo muestra como <strong>Agotado</strong>. Cada compra confirmada descuenta automáticamente. También puedes <strong>eliminar</strong> un producto con el botón 🗑.</p>
+  <div id="tablaInventario" class="resumen-pedido"></div>
+</main>
+<footer>
+  <div class="pie">
+    <div><h4>Autorepuesto MC Tito</h4><p>Mecánica General | Diagnóstico | Reparación.<br>Repuestos y accesorios para auto. Proyecto educativo de la Universidad de Panamá.</p></div>
+    <div><h4>Enlaces</h4><p><a href="productos.html">Tienda</a></p><p><a href="carrito.html">Carrito</a></p><p><a href="contacto.html">Contacto</a></p><p><a href="contacto.html#ubicacion">Ubicación</a></p><p><a href="nosotros.html">Nosotros</a></p></div>
+    <div><h4>Contacto</h4><p>📍 Capira, Panamá Oeste</p><p>📞 +507 6370-5353</p><p>🕒 Lun–Sáb: 8:00 a.m. – 6:30 p.m.</p><p>🕒 Domingos: 8:00 a.m. – 2:00 p.m.</p><p>✉️ ventas@mctito.com</p></div>
+  </div>
+  <p class="copy">&copy; 2026 Autorepuesto MC Tito - Proyecto educativo</p>
+</footer>
+<a class="whatsapp" href="https://wa.me/50763705353" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+<script src="js/funciones.js"></script>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Autorepuesto MC Tito - Carrito</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+<div class="topbar">
+  <span>📞 +507 6370-5353 &nbsp;|&nbsp; ✉️ ventas@mctito.com</span>
+  <span>Envíos a todo Panamá</span>
+</div>
+<header>
+  <div class="marca">
+    <a href="index.html" class="logo-img"><img src="imagenes/logo.png" alt="Logotipo Autorepuesto MC Tito"></a>
+    <div class="marca-texto">
+      <a href="index.html" class="logo"><span>Autorepuesto <b>MC Tito</b></span></a>
+      <div class="redes">
+        <a class="red" href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M13 19v-6h2l.4-2.4H13V9.2c0-.7.2-1.1 1.2-1.1h1.2V5.9c-.4 0-1-.1-1.800-.1-1.800 0-3 1.100-3 3.100v1.700H8.700V13h2v6z" fill="#fff"/></svg></a>
+        <a class="red" href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="6.500" y="6.500" width="11" height="11" rx="3.200" fill="none" stroke="#fff" stroke-width="1.600"/><circle cx="12" cy="12" r="2.700" fill="none" stroke="#fff" stroke-width="1.600"/><circle cx="15.300" cy="8.700" r=".9" fill="#fff"/></svg></a>
+        <a class="red" href="https://wa.me/50763705353" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 5.800a6.200 6.200 0 0 0-5.300 9.400L5.800 18.200l3.100-.8A6.200 6.200 0 1 0 12 5.800z" fill="none" stroke="#fff" stroke-width="1.500" stroke-linejoin="round"/><path d="M9.800 9.300c.2 2 1.900 3.700 3.900 3.900l.9-.9-1.300-.8-.6.5c-.7-.3-1.300-.9-1.600-1.600l.5-.6-.8-1.300z" fill="#fff"/></svg></a>
+        <a class="red" href="https://tiktok.com" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M12.800 6v8.200a2 2 0 1 1-2-2" fill="none" stroke="#fff" stroke-width="1.700" stroke-linecap="round"/><path d="M12.800 6c.2 1.600 1.200 2.600 2.800 2.800" fill="none" stroke="#fff" stroke-width="1.700" stroke-linecap="round"/></svg></a>
+      </div>
+    </div>
+  </div>
+  <div class="menu-cat">
+    <button type="button" class="btn-cat">☰ Categorías</button>
+    <div class="lista-cat"></div>
+  </div>
+  <form id="busquedaInicio" class="busqueda">
+    <input type="text" id="textoInicio" placeholder="Buscar productos..." aria-label="Buscar productos">
+    <button type="submit">🔍</button>
+  </form>
+  <a href="carrito.html" class="carrito-link">🛒 Carrito <span id="contadorCarrito">0</span></a>
+</header>
+<nav>
+  <a href="index.html">Inicio</a>
+  <a href="productos.html">Tienda</a>
+  <a href="productos.html?cat=ofertas">🔥 Ofertas</a>
+  <a href="referencias.html">Referencias</a>
+  <a href="nosotros.html">Nosotros</a>
+  <a href="carrito.html">Mi carrito</a>
+  <a href="contacto.html">Contacto</a>
+</nav>
+<main class="contenedor">
+  <h1>Mi carrito</h1>
+  <div id="carritoContenido"></div>
+  <div class="resumen">
+    <div class="desglose">
+      <div class="linea"><span>Subtotal</span><span>B/. <span id="resSubtotal">0.00</span></span></div>
+      <div class="linea" id="filaDescuento" hidden><span id="textoDescuento">Descuento</span><span>- B/. <span id="resDescuento">0.00</span></span></div>
+      <div class="linea"><span>ITBMS (7%)</span><span>B/. <span id="resItbms">0.00</span></span></div>
+      <div class="linea total"><span>Total</span><span>B/. <span id="totalCarrito">0.00</span></span></div>
+      <p id="avisoPromo" class="promo"></p>
+    </div>
+    <div class="acciones">
+      <button onclick="vaciarCarrito()" class="boton-danger">Vaciar carrito</button>
+      <a href="contacto.html" class="boton">Continuar compra</a>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="pie">
+    <div><h4>Autorepuesto MC Tito</h4><p>Mecánica General | Diagnóstico | Reparación.<br>Repuestos y accesorios para auto. Proyecto educativo de la Universidad de Panamá.</p></div>
+    <div><h4>Enlaces</h4><p><a href="productos.html">Tienda</a></p><p><a href="carrito.html">Carrito</a></p><p><a href="contacto.html">Contacto</a></p><p><a href="contacto.html#ubicacion">Ubicación</a></p><p><a href="nosotros.html">Nosotros</a></p></div>
+    <div><h4>Contacto</h4><p>📍 Capira, Panamá Oeste</p><p>📞 +507 6370-5353</p><p>🕒 Lun–Sáb: 8:00 a.m. – 6:30 p.m.</p><p>🕒 Domingos: 8:00 a.m. – 2:00 p.m.</p><p>✉️ ventas@mctito.com</p></div>
+  </div>
+  <p class="copy">&copy; 2026 Autorepuesto MC Tito - Proyecto educativo</p>
+</footer>
+<a class="whatsapp" href="https://wa.me/50763705353" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+<script src="js/funciones.js"></script>
+</body></html>
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Autorepuesto MC Tito - Contacto</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+<div class="topbar">
+  <span>📞 +507 6370-5353 &nbsp;|&nbsp; ✉️ ventas@mctito.com</span>
+  <span>Envíos a todo Panamá</span>
+</div>
+<header>
+  <div class="marca">
+    <a href="index.html" class="logo-img"><img src="imagenes/logo.png" alt="Logotipo Autorepuesto MC Tito"></a>
+    <div class="marca-texto">
+      <a href="index.html" class="logo"><span>Autorepuesto <b>MC Tito</b></span></a>
+      <div class="redes">
+        <a class="red" href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M13 19v-6h2l.4-2.4H13V9.2c0-.7.2-1.1 1.2-1.1h1.2V5.9c-.4 0-1-.1-1.800-.1-1.800 0-3 1.100-3 3.100v1.700H8.700V13h2v6z" fill="#fff"/></svg></a>
+        <a class="red" href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="6.500" y="6.500" width="11" height="11" rx="3.200" fill="none" stroke="#fff" stroke-width="1.600"/><circle cx="12" cy="12" r="2.700" fill="none" stroke="#fff" stroke-width="1.600"/><circle cx="15.300" cy="8.700" r=".9" fill="#fff"/></svg></a>
+        <a class="red" href="https://wa.me/50763705353" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 5.800a6.200 6.200 0 0 0-5.300 9.400L5.800 18.200l3.100-.8A6.200 6.200 0 1 0 12 5.800z" fill="none" stroke="#fff" stroke-width="1.500" stroke-linejoin="round"/><path d="M9.800 9.300c.2 2 1.900 3.700 3.900 3.900l.9-.9-1.300-.8-.6.5c-.7-.3-1.300-.9-1.600-1.600l.5-.6-.8-1.300z" fill="#fff"/></svg></a>
+        <a class="red" href="https://tiktok.com" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M12.800 6v8.200a2 2 0 1 1-2-2" fill="none" stroke="#fff" stroke-width="1.700" stroke-linecap="round"/><path d="M12.800 6c.2 1.600 1.200 2.600 2.800 2.800" fill="none" stroke="#fff" stroke-width="1.700" stroke-linecap="round"/></svg></a>
+      </div>
+    </div>
+  </div>
+  <div class="menu-cat">
+    <button type="button" class="btn-cat">☰ Categorías</button>
+    <div class="lista-cat"></div>
+  </div>
+  <form id="busquedaInicio" class="busqueda">
+    <input type="text" id="textoInicio" placeholder="Buscar productos..." aria-label="Buscar productos">
+    <button type="submit">🔍</button>
+  </form>
+  <a href="carrito.html" class="carrito-link">🛒 Carrito <span id="contadorCarrito">0</span></a>
+</header>
+<nav>
+  <a href="index.html">Inicio</a>
+  <a href="productos.html">Tienda</a>
+  <a href="productos.html?cat=ofertas">🔥 Ofertas</a>
+  <a href="referencias.html">Referencias</a>
+  <a href="nosotros.html">Nosotros</a>
+  <a href="carrito.html">Mi carrito</a>
+  <a href="contacto.html">Contacto</a>
+</nav>
+<main class="contenedor">
+  <h1>Formulario de compra</h1>
+  <div class="dos-columnas">
+    <form id="formularioCompra" novalidate>
+      <label for="nombre">Nombre completo</label>
+      <input type="text" id="nombre" placeholder="Ingrese su nombre">
+
+      <label for="cedula">Cédula (dato ficticio)</label>
+      <input type="text" id="cedula" placeholder="8-123-4567">
+
+      <label for="correo">Correo electrónico</label>
+      <input type="email" id="correo" placeholder="ejemplo@correo.com">
+
+      <label for="telefono">Teléfono</label>
+      <input type="tel" id="telefono" placeholder="6000-0000">
+
+      <label for="direccion">Dirección de entrega</label>
+      <textarea id="direccion" rows="3" placeholder="Corregimiento, calle, casa/edificio"></textarea>
+
+      <label for="entrega">Método de entrega</label>
+      <select id="entrega">
+        <option value="">Seleccione una opción</option>
+        <option value="Retiro en tienda" data-costo="0">Retiro en tienda (gratis)</option>
+        <option value="Entrega a domicilio" data-costo="5">Entrega a domicilio (B/. 5.00)</option>
+        <option value="Entrega express" data-costo="10">Entrega express 24 h (B/. 10.00)</option>
+      </select>
+
+      <label for="metodo">Método de pago (simulado)</label>
+      <select id="metodo">
+        <option value="">Seleccione una opción</option>
+        <option value="Transferencia bancaria">Transferencia bancaria</option>
+        <option value="Tarjeta">Tarjeta</option>
+        <option value="Pago contra entrega">Pago contra entrega</option>
+      </select>
+
+      <div id="errores" class="errores" role="alert"></div>
+      <button type="submit" class="boton">Confirmar compra</button>
+    </form>
+
+    <aside class="resumen-pedido">
+      <h2>Resumen del pedido</h2>
+      <div id="resumenPedido"></div>
+    </aside>
+  </div>
+  <div id="mensajeCompra"></div>
+</main>
+<section class="contenedor" id="ubicacion">
+  <h2>Nuestra ubicación</h2>
+  <div class="ubicacion-grid">
+    <div class="foto-almacen">
+      <img src="imagenes/almacen.jpg" alt="Foto del almacén de Autorepuesto MC Tito" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+      <div class="foto-falta" hidden>📷 Foto del almacén<br><small>Guarda la imagen como <b>imagenes/almacen.jpg</b></small></div>
+    </div>
+    <div class="info-contacto">
+      <h3>Autorepuesto MC Tito</h3>
+      <p>📍 <span id="ubiDireccion">Dirección por confirmar</span></p>
+      <p>📞 +507 6370-5353</p>
+      <p>💬 WhatsApp: <a href="https://wa.me/50763705353" target="_blank" rel="noopener">6370-5353</a></p>
+      <p>✉️ ventas@mctito.com</p>
+      <p>🕒 Lunes a sábado: 8:00 a.m. – 6:30 p.m.</p>
+      <p>🕒 Domingos: 8:00 a.m. – 2:00 p.m.</p>
+      <a id="ubiIndicaciones" class="boton" href="#" target="_blank" rel="noopener" hidden>Cómo llegar</a>
+    </div>
+  </div>
+  <div class="mapa" id="mapaUbicacion">
+    <div class="mapa-falta">🗺️ El mapa aparecerá aquí cuando se agreguen las coordenadas.</div>
+  </div>
+</section>
+<footer>
+  <div class="pie">
+    <div><h4>Autorepuesto MC Tito</h4><p>Mecánica General | Diagnóstico | Reparación.<br>Repuestos y accesorios para auto. Proyecto educativo de la Universidad de Panamá.</p></div>
+    <div><h4>Enlaces</h4><p><a href="productos.html">Tienda</a></p><p><a href="carrito.html">Carrito</a></p><p><a href="contacto.html">Contacto</a></p><p><a href="contacto.html#ubicacion">Ubicación</a></p><p><a href="nosotros.html">Nosotros</a></p></div>
+    <div><h4>Contacto</h4><p>📍 Capira, Panamá Oeste</p><p>📞 +507 6370-5353</p><p>🕒 Lun–Sáb: 8:00 a.m. – 6:30 p.m.</p><p>🕒 Domingos: 8:00 a.m. – 2:00 p.m.</p><p>✉️ ventas@mctito.com</p></div>
+  </div>
+  <p class="copy">&copy; 2026 Autorepuesto MC Tito - Proyecto educativo</p>
+</footer>
+<a class="whatsapp" href="https://wa.me/50763705353" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+<script src="js/funciones.js"></script>
+</body></html>
+
+:root {
+  --azul: #66784a;
+  --azul-oscuro: #3a4528;
+  --acento: #ff9f1c;
+  --fondo: #f5f7fa;
+  --texto: #1f2933;
+  --rojo: #d62828;
+  --verde: #2d8f57;
+  --borde: #dfe5ec;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: "Segoe UI", Tahoma, Verdana, sans-serif; background: var(--fondo); color: var(--texto); line-height: 1.5; }
+a { color: inherit; }
+
+/* BARRA SUPERIOR */
+.topbar { background: var(--azul-oscuro); color: #e4ebd3; font-size: 14px; padding: 8px 6%; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
+
+/* ENCABEZADO: logo, categorías, buscador, carrito */
+header { background: #fff; padding: 16px 6%; display: flex; align-items: center; gap: 22px; border-bottom: 1px solid var(--borde); flex-wrap: wrap; }
+.logo { display: flex; align-items: center; gap: 10px; text-decoration: none; font-size: 22px; font-weight: 700; color: var(--azul-oscuro); }
+.marca { display: flex; align-items: center; gap: 14px; }
+.logo-img img { height: 88px; width: auto; display: block; }
+.marca-texto { display: flex; flex-direction: column; gap: 8px; }
+.redes { display: flex; gap: 7px; }
+.red { width: 27px; height: 27px; border-radius: 50%; background: var(--azul); display: flex; align-items: center; justify-content: center; }
+.red:hover { background: var(--acento); }
+.red svg { width: 17px; height: 17px; }
+.logo b { color: var(--acento); }
+
+.menu-cat { position: relative; }
+.btn-cat { background: var(--azul); color: #fff; border: none; padding: 12px 18px; border-radius: 6px; font-weight: 700; cursor: pointer; font-size: 15px; }
+.lista-cat { display: none; position: absolute; top: 100%; left: 0; min-width: 220px; background: #fff; border: 1px solid var(--borde); border-radius: 8px; box-shadow: 0 8px 20px rgba(0,0,0,.15); z-index: 20; overflow: hidden; }
+.menu-cat:hover .lista-cat, .menu-cat:focus-within .lista-cat { display: block; }
+.lista-cat a { display: block; padding: 12px 16px; text-decoration: none; border-bottom: 1px solid var(--borde); }
+.lista-cat a:hover { background: #eef2e6; color: var(--azul); }
+
+.busqueda { flex: 1; min-width: 220px; display: flex; border: 2px solid var(--azul); border-radius: 6px; overflow: hidden; }
+.busqueda input { flex: 1; padding: 12px 14px; border: none; font-size: 15px; outline: none; }
+.busqueda button { background: var(--azul); color: #fff; border: none; padding: 0 18px; cursor: pointer; font-size: 17px; }
+
+.carrito-link { text-decoration: none; font-weight: 700; color: var(--azul); }
+#contadorCarrito { background: var(--acento); color: #fff; border-radius: 50%; padding: 2px 8px; font-size: 13px; }
+
+/* MENÚ DE NAVEGACIÓN */
+nav { background: var(--azul); display: flex; gap: 6px; padding: 0 6%; flex-wrap: wrap; }
+nav a { color: #fff; text-decoration: none; font-weight: 600; padding: 14px 18px; }
+nav a:hover { background: var(--azul-oscuro); }
+
+/* BANNERS (inicio) */
+.hero-grid { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: 1fr 1fr; gap: 18px; margin-top: 28px; }
+.banner { border-radius: 12px; padding: 28px; text-decoration: none; color: #fff; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.banner span:not(.boton) { font-size: 60px; }
+.banner-grande { grid-row: 1 / 3; flex-direction: column; align-items: flex-start; justify-content: center; background: linear-gradient(135deg, var(--azul), var(--azul-oscuro)); min-height: 320px; }
+.banner-grande h1 { font-size: 38px; line-height: 1.15; max-width: 520px; margin: 0 0 10px; color: #fff; }
+.banner-grande p { margin-bottom: 20px; font-size: 17px; }
+.banner-azul { background: #8a9a5b; }
+.banner-naranja { background: var(--acento); color: #3b2300; }
+.banner h3 { font-size: 22px; margin: 0 0 4px; color: inherit; }
+
+/* LAYOUT */
+.contenedor { width: 90%; max-width: 1200px; margin: 36px auto; }
+.contenedor h1, .contenedor h2 { margin-bottom: 20px; color: var(--azul-oscuro); }
+.contenedor h2 { padding-left: 12px; border-left: 5px solid var(--acento); }
+.info p { margin-bottom: 6px; }
+
+/* BOTONES */
+.boton, .producto button, .filtros button { display: inline-block; border: none; background: var(--acento); color: #fff; padding: 12px 20px; border-radius: 6px; text-decoration: none; cursor: pointer; font-weight: 700; font-size: 15px; }
+.boton:hover, .producto button:hover, .filtros button:hover { background: #e68a00; }
+.filtros button { background: #fff; color: var(--azul); border: 1px solid var(--borde); }
+.filtros button.activo { background: var(--azul); color: #fff; }
+.boton-danger { background: var(--rojo); color: #fff; border: none; padding: 12px 20px; border-radius: 6px; cursor: pointer; font-weight: 700; }
+.boton-danger:hover { background: #a61e1e; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
+
+/* CATEGORÍAS */
+.categorias { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+.categoria { background: #fff; padding: 22px 14px; text-align: center; border-radius: 10px; text-decoration: none; border: 1px solid var(--borde); }
+.categoria:hover { border-color: var(--acento); transform: translateY(-3px); }
+.categoria span { font-size: 42px; }
+.categoria h3 { margin: 8px 0 4px; color: var(--azul); }
+.categoria p { font-size: 14px; color: #5b6770; }
+
+/* BUSCADOR Y FILTROS */
+.buscador { margin-bottom: 16px; }
+.buscador input { width: 100%; padding: 14px; border: 1px solid #c4ccd4; border-radius: 6px; font-size: 16px; }
+.filtros { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 26px; }
+.vacio { background: #fff; padding: 24px; border-radius: 8px; text-align: center; }
+
+/* PRODUCTOS */
+.productos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.producto { background: #fff; padding: 16px; border: 1px solid var(--borde); border-radius: 10px; text-align: center; display: flex; flex-direction: column; }
+.producto:hover { box-shadow: 0 6px 18px rgba(68,80,47,.2); }
+.imagen-producto { position: relative; height: 130px; display: flex; align-items: center; justify-content: center; font-size: 62px; background: #eef2e6; border-radius: 8px; margin-bottom: 12px; }
+.etiqueta { position: absolute; top: 8px; left: 8px; background: var(--rojo); color: #fff; font-size: 12px; padding: 3px 9px; border-radius: 20px; }
+.producto .cat { font-size: 13px; color: #6b7782; text-transform: capitalize; }
+.producto h3 { margin: 4px 0 6px; font-size: 17px; }
+.producto p { min-height: 48px; margin-bottom: 10px; font-size: 14px; color: #4a5560; }
+.precio { display: block; color: var(--azul); font-size: 21px; margin: auto 0 12px; }
+.precio del { color: #8a949e; font-size: 14px; font-weight: normal; margin-left: 6px; }
+
+/* FORMULARIO */
+.dos-columnas { display: grid; grid-template-columns: 1.3fr 1fr; gap: 26px; align-items: start; }
+form { background: #fff; padding: 26px; border-radius: 10px; border: 1px solid var(--borde); }
+form label { display: block; font-weight: 700; margin: 14px 0 6px; }
+form input, form textarea, form select { width: 100%; padding: 12px; border: 1px solid #c4ccd4; border-radius: 5px; font-size: 16px; font-family: inherit; }
+form button { margin-top: 20px; }
+.errores { color: var(--rojo); margin-top: 14px; font-weight: 700; }
+.errores p { margin-bottom: 4px; }
+.resumen-pedido { background: #fff; padding: 22px; border-radius: 10px; border: 1px solid var(--borde); }
+.resumen-pedido h2 { font-size: 20px; margin-bottom: 14px; }
+.linea { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--borde); }
+.linea.total { font-size: 20px; font-weight: 700; color: var(--azul); border: none; }
+
+/* CARRITO */
+.item-carrito { background: #fff; margin-bottom: 14px; padding: 18px; border: 1px solid var(--borde); border-radius: 8px; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+.item-carrito .icono { font-size: 40px; }
+.cantidad { display: flex; align-items: center; gap: 12px; }
+.cantidad button { border: none; background: var(--azul); color: #fff; width: 32px; height: 32px; border-radius: 5px; cursor: pointer; font-size: 18px; }
+.resumen { background: #fff; padding: 22px; margin-top: 22px; border: 1px solid var(--borde); border-radius: 8px; display: flex; gap: 15px; align-items: center; justify-content: flex-end; flex-wrap: wrap; }
+.resumen h2 { margin: 0 auto 0 0; border: none; padding: 0; }
+
+/* MENSAJES */
+#mensajeCompra .confirmacion { margin-top: 24px; background: #e9f7ef; border-left: 6px solid var(--verde); padding: 24px; border-radius: 8px; }
+.toast { position: fixed; bottom: 24px; right: 24px; background: var(--azul-oscuro); color: #fff; padding: 14px 20px; border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,.3); z-index: 30; }
+
+/* PIE DE PÁGINA Y WHATSAPP */
+footer { margin-top: 50px; background: var(--azul-oscuro); color: #e4ebd3; padding: 36px 6% 16px; }
+.pie { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 28px; margin-bottom: 24px; }
+.pie h4 { color: #fff; margin-bottom: 10px; font-size: 17px; }
+.pie p { margin-bottom: 4px; font-size: 14px; }
+.pie a { text-decoration: none; }
+.pie a:hover { color: var(--acento); }
+.copy { text-align: center; border-top: 1px solid #66784a; padding-top: 14px; font-size: 14px; }
+.whatsapp { position: fixed; bottom: 24px; left: 24px; width: 54px; height: 54px; border-radius: 50%; background: #25d366; display: flex; align-items: center; justify-content: center; font-size: 26px; text-decoration: none; box-shadow: 0 4px 12px rgba(0,0,0,.3); z-index: 25; }
+
+/* RESPONSIVE: tabletas */
+@media (max-width: 900px) {
+  .productos { grid-template-columns: repeat(2, 1fr); }
+  .categorias { grid-template-columns: repeat(2, 1fr); }
+  .dos-columnas { grid-template-columns: 1fr; }
+  .hero-grid { grid-template-columns: 1fr; grid-template-rows: auto; }
+  .banner-grande { grid-row: auto; min-height: 240px; }
+  .pie { grid-template-columns: 1fr; }
+}
+/* RESPONSIVE: celulares */
+@media (max-width: 600px) {
+  .topbar { justify-content: center; text-align: center; }
+  header { justify-content: center; }
+  .busqueda { flex-basis: 100%; }
+  nav { justify-content: center; }
+  .banner-grande h1 { font-size: 28px; }
+  .productos, .categorias { grid-template-columns: 1fr; }
+  .item-carrito { flex-direction: column; align-items: flex-start; }
+  .resumen { flex-direction: column; align-items: stretch; }
+  .resumen h2 { margin: 0; }
+}
+
+/* IMÁGENES DE PRODUCTO Y ADMIN */
+.imagen-producto img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.item-carrito .icono { display: flex; width: 56px; height: 56px; align-items: center; justify-content: center; }
+.item-carrito .icono img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.resumen-pedido .imagen-producto { margin-bottom: 20px; font-size: 16px; }
+.resumen-pedido h2 { margin-top: 18px; }
+.codigo { width: 100%; font-family: monospace; font-size: 12px; padding: 10px; border: 1px solid #c4ccd4; border-radius: 5px; }
+
+/* CARRUSEL */
+.carrusel { position: relative; overflow: hidden; border-radius: 12px; }
+.slides { display: flex; transition: transform .6s ease; }
+.slide { min-width: 100%; min-height: 340px; display: flex; align-items: center; padding: 40px 80px; color: #fff; text-decoration: none; }
+.slide h2, .carrusel .slide h2 { font-size: 38px; line-height: 1.15; max-width: 560px; color: #fff; border: none; padding: 0; margin: 0 0 10px; }
+.slide p { font-size: 18px; margin-bottom: 20px; }
+.s1 { background: linear-gradient(rgba(68,80,47,.45), rgba(68,80,47,.45)), url(../imagenes/banner1.jpg) center/cover, #66784a; }
+.s2 { background: linear-gradient(rgba(60,70,40,.45), rgba(60,70,40,.45)), url(../imagenes/banner2.jpg) center/cover, #8a9a5b; }
+.s3 { background: linear-gradient(rgba(40,48,28,.5), rgba(40,48,28,.5)), url(../imagenes/banner3.jpg) center/cover, #4d5a36; }
+.flecha { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,.85); color: var(--azul-oscuro); border: none; width: 42px; height: 42px; border-radius: 50%; font-size: 26px; cursor: pointer; }
+.flecha:hover { background: #fff; }
+.ant { left: 14px; }
+.sig { right: 14px; }
+.puntos { position: absolute; bottom: 14px; left: 0; right: 0; display: flex; justify-content: center; gap: 8px; }
+.puntos button { width: 12px; height: 12px; border-radius: 50%; border: none; background: rgba(255,255,255,.55); cursor: pointer; }
+.puntos button.activo { background: var(--acento); }
+
+/* BOTÓN Y VENTANA DE ADMINISTRADOR */
+.btn-admin { background: transparent; color: #e4ebd3; border: 1px solid #a9b88a; border-radius: 20px; padding: 3px 12px; font-size: 13px; cursor: pointer; margin-left: 8px; }
+.btn-admin:hover { background: var(--acento); color: #fff; border-color: var(--acento); }
+.modal-fondo { position: fixed; inset: 0; background: rgba(0,0,0,.55); display: flex; align-items: center; justify-content: center; z-index: 50; padding: 16px; }
+.modal-fondo[hidden] { display: none; }
+.modal { width: 100%; max-width: 380px; }
+.modal h2 { color: var(--azul-oscuro); margin-bottom: 6px; }
+.modal button { margin-right: 8px; }
+@media (max-width: 600px) {
+  .slide { padding: 30px 56px; min-height: 300px; }
+  .slide h2, .carrusel .slide h2 { font-size: 26px; }
+}
+
+/* INVENTARIO */
+.stock { display: block; font-size: 13px; color: var(--azul); margin-bottom: 6px; }
+.stock.poco { color: #c2410c; font-weight: 700; }
+.stock.agotado-txt { color: var(--rojo); font-weight: 700; }
+.producto.agotado .imagen-producto { opacity: .45; }
+.producto.agotado .imagen-producto::after { content: "AGOTADO"; position: absolute; background: var(--rojo); color: #fff; font-size: 16px; font-weight: 700; padding: 6px 16px; border-radius: 4px; transform: rotate(-12deg); }
+.producto button:disabled { background: #9aa5a0; cursor: not-allowed; }
+.inv-controles { display: flex; gap: 8px; align-items: center; }
+.inv-input { width: 80px; padding: 6px; border: 1px solid #c4ccd4; border-radius: 5px; font-size: 15px; }
+.inv-controles .boton-danger { padding: 6px 12px; font-size: 13px; }
+
+/* INVENTARIO POR CATEGORÍA */
+.grupo-inv h3 { background: var(--azul); color: #fff; padding: 8px 12px; border-radius: 6px; margin: 18px 0 6px; font-size: 16px; }
+.grupo-inv h3 small { font-weight: normal; opacity: .85; }
+.grupo-inv:first-child h3 { margin-top: 0; }
+.sin-prod { color: #6b7782; font-size: 14px; padding: 6px 4px; }
+.btn-borrar { background: #7f1d1d; }
+#tablaInventario > .boton { margin-top: 18px; }
+@media (max-width: 600px) {
+  .marca { flex-direction: column; text-align: center; }
+  .logo-img img { height: 80px; }
+  .redes { justify-content: center; }
+  .linea { flex-wrap: wrap; }
+}
+
+/* AJUSTES DEL ENCABEZADO */
+.busqueda { padding: 0; background: #fff; box-shadow: none; align-items: stretch; }
+.busqueda input { width: auto; border: none; }
+.busqueda button { margin-top: 0; border-radius: 0; }
+.logo-img img { mix-blend-mode: multiply; }
+
+/* RESUMEN CON ITBMS Y DESCUENTO */
+[hidden] { display: none !important; }
+.resumen { align-items: flex-start; }
+.desglose { flex: 1; min-width: 260px; max-width: 460px; }
+.acciones { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+.promo { margin-top: 10px; color: var(--azul-oscuro); font-size: 14px; }
+.factura { background: #fff; padding: 10px 14px; border-radius: 8px; margin: 10px 0; max-width: 460px; }
+
+/* REFERENCIAS */
+.nota-ref { color: #4a5560; font-size: 14px; margin-bottom: 16px; }
+.medidas { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 16px; }
+.medidas label { font-weight: 700; font-size: 14px; display: flex; flex-direction: column; gap: 4px; }
+.medidas input, .medidas select { padding: 10px; border: 1px solid #c4ccd4; border-radius: 6px; font-size: 15px; min-width: 130px; }
+.ref-estado { padding: 12px 16px; border-radius: 8px; font-weight: 700; margin-bottom: 14px; }
+.ref-estado.ok { background: #e9f7ef; color: #1e6b3f; }
+.ref-estado.no { background: #fdecea; color: #a61e1e; }
+.tabla-scroll { overflow-x: auto; background: #fff; border: 1px solid var(--borde); border-radius: 8px; }
+.ref-tabla { width: 100%; border-collapse: collapse; font-size: 14px; }
+.ref-tabla th { background: var(--azul); color: #fff; text-align: left; padding: 10px 12px; white-space: nowrap; }
+.ref-tabla td { padding: 9px 12px; border-bottom: 1px solid var(--borde); vertical-align: top; }
+.ref-tabla tr:hover td { background: #f3f6ec; }
+.badge-ok { background: #e9f7ef; color: #1e6b3f; padding: 2px 10px; border-radius: 20px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.ref-tabla td:first-child { white-space: nowrap; font-weight: 700; }
+
+/* MENÚ LATERAL DE CATEGORÍAS (se abre al lado) */
+.portada { display: grid; grid-template-columns: 270px 1fr; gap: 16px; align-items: stretch; }
+.portada .slide { min-height: 470px; }
+.menu-lateral { position: relative; background: #fff; border: 1px solid var(--borde); border-radius: 10px; }
+.menu-titulo { background: var(--azul); color: #fff; font-weight: 700; padding: 14px 16px; border-radius: 10px 10px 0 0; }
+.menu-lateral ul { list-style: none; }
+.menu-lateral li { position: static; }
+.menu-lateral li > a { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 11px 16px; text-decoration: none; font-size: 14px; border-bottom: 1px solid var(--borde); }
+.menu-lateral li:last-child > a { border-bottom: none; }
+.menu-lateral li > a b { color: var(--azul); font-size: 18px; }
+.menu-lateral li:hover > a, .menu-lateral li:focus-within > a { background: #eef2e6; color: var(--azul-oscuro); }
+.sub { display: none; position: absolute; left: 100%; top: 0; width: 300px; min-height: 100%; background: #fff; border: 1px solid var(--borde); border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.18); padding: 14px 6px; z-index: 15; margin-left: 4px; }
+.menu-lateral li:hover .sub, .menu-lateral li:focus-within .sub { display: block; }
+.sub h4 { color: var(--azul-oscuro); padding: 0 12px 8px; margin-bottom: 4px; border-bottom: 2px solid var(--acento); }
+.sub a { display: block; padding: 8px 12px; font-size: 14px; text-decoration: none; border-radius: 6px; }
+.sub a:hover { background: #eef2e6; color: var(--azul-oscuro); }
+.sub .ver-todo { color: var(--acento); font-weight: 700; margin-top: 6px; }
+.sub .sin { display: block; padding: 8px 12px; color: #6b7782; font-size: 14px; }
+@media (max-width: 900px) {
+  .portada { grid-template-columns: 1fr; }
+  .portada .slide { min-height: 300px; }
+  .sub, .menu-lateral li > a b { display: none !important; }
+}
+
+/* VISTA PREVIA DEL PRODUCTO */
+.imagen-producto { cursor: zoom-in; transition: transform .2s; }
+.imagen-producto:hover { transform: scale(1.03); }
+.vista { position: relative; background: #fff; border-radius: 14px; width: 100%; max-width: 740px; display: grid; grid-template-columns: 1fr 1fr; gap: 22px; padding: 26px; box-shadow: 0 12px 40px rgba(0,0,0,.35); animation: vp-entrar .25s ease; }
+@keyframes vp-entrar { from { opacity: 0; transform: translateY(12px) scale(.97); } to { opacity: 1; transform: none; } }
+.vp-cerrar { position: absolute; top: 10px; right: 10px; width: 34px; height: 34px; border-radius: 50%; border: none; background: #eef2e6; color: var(--azul-oscuro); font-size: 16px; cursor: pointer; }
+.vp-cerrar:hover { background: var(--acento); color: #fff; }
+.vp-imagen { position: relative; display: flex; align-items: center; justify-content: center; min-height: 280px; font-size: 140px; background: #eef2e6; border-radius: 10px; overflow: hidden; }
+.vp-imagen img { max-width: 100%; max-height: 340px; object-fit: contain; }
+.vp-info { display: flex; flex-direction: column; gap: 8px; justify-content: center; }
+.vp-info h2 { color: var(--azul-oscuro); font-size: 24px; }
+.vp-info .cat { font-size: 13px; color: #6b7782; }
+.vp-info .precio { margin: 4px 0 0; font-size: 28px; }
+.vp-itbms { color: #6b7782; margin-bottom: 10px; }
+.vp-info .boton { align-self: flex-start; }
+.vp-info .boton:disabled { background: #9aa5a0; cursor: not-allowed; }
+@media (max-width: 600px) { .vista { grid-template-columns: 1fr; padding: 18px; max-height: 92vh; overflow-y: auto; } .vp-imagen { min-height: 200px; font-size: 100px; } }
+
+/* DECORACIÓN NAVIDEÑA */
+.navidad { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 4; }
+.nv-item { position: absolute; top: 0; left: var(--x); width: var(--s); opacity: .7; background-repeat: no-repeat; background-size: contain; background-position: center; will-change: transform; animation: nv-caer var(--d) linear infinite; animation-delay: var(--r); }
+.nv-arbol { height: calc(var(--s) * 1.25); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 30'%3E%3Cpath d='M12 2l7 9h-4l6 8h-5l5 7H3l5-7H3l6-8H5z' fill='%232e7d32'/%3E%3Crect x='10.5' y='26' width='3' height='4' fill='%236d4c41'/%3E%3Ccircle cx='12' cy='2.5' r='2' fill='%23ffc107'/%3E%3Ccircle cx='9' cy='17' r='1.1' fill='%23d62828'/%3E%3Ccircle cx='15' cy='22' r='1.1' fill='%23d62828'/%3E%3C/svg%3E"); }
+.nv-gorro { height: calc(var(--s) * .8); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 24'%3E%3Cpath d='M3 20C4 8 12 3 22 4c-1 3-1 6 2 9 2 2 3 4 3 7z' fill='%23d62828'/%3E%3Crect x='2' y='18' width='26' height='5' rx='2.5' fill='%23fff' stroke='%23c9cfd6' stroke-width='.6'/%3E%3Ccircle cx='23' cy='4' r='3' fill='%23fff' stroke='%23c9cfd6' stroke-width='.6'/%3E%3C/svg%3E"); }
+@keyframes nv-caer {
+  0%   { transform: translate(0, -10vh) rotate(-6deg); }
+  25%  { transform: translate(var(--w), 25vh) rotate(6deg); }
+  50%  { transform: translate(0, 55vh) rotate(-6deg); }
+  75%  { transform: translate(calc(var(--w) * -1), 85vh) rotate(6deg); }
+  100% { transform: translate(0, 115vh) rotate(-6deg); }
+}
+@media (prefers-reduced-motion: reduce) { .navidad { display: none; } .vista { animation: none; } }
+
+/* UBICACIÓN */
+.ubicacion-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 22px; margin-bottom: 22px; }
+.foto-almacen { background: #eef2e6; border: 1px solid var(--borde); border-radius: 12px; overflow: hidden; min-height: 280px; display: flex; }
+.foto-almacen img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.foto-falta { margin: auto; text-align: center; color: #5b6770; font-size: 18px; padding: 20px; }
+.info-contacto { background: #fff; border: 1px solid var(--borde); border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 8px; }
+.info-contacto h3 { color: var(--azul-oscuro); font-size: 20px; margin-bottom: 4px; }
+.info-contacto a:not(.boton) { color: var(--azul); font-weight: 700; }
+.info-contacto .boton { align-self: flex-start; margin-top: 10px; }
+.mapa { position: relative; background: #eef2e6; border: 1px solid var(--borde); border-radius: 12px; overflow: hidden; min-height: 360px; display: flex; }
+.mapa iframe { width: 100%; height: 360px; border: 0; }
+.mapa-falta { margin: auto; padding: 24px; text-align: center; color: #5b6770; }
+.abrir-maps { position: absolute; top: 12px; left: 12px; background: #fff; color: var(--azul-oscuro); font-weight: 700; font-size: 14px; padding: 8px 14px; border-radius: 20px; text-decoration: none; box-shadow: 0 2px 8px rgba(0,0,0,.3); }
+.abrir-maps:hover { background: var(--acento); color: #fff; }
+@media (max-width: 900px) { .ubicacion-grid { grid-template-columns: 1fr; } }
+
+/* OFERTAS EN EL MENÚ */
+.menu-lateral li.li-oferta > a { color: #b4231f; font-weight: 700; background: #fff4e0; }
+.lista-cat a:first-child { color: #b4231f; font-weight: 700; }
+
+/* WHATSAPP CON ASISTENTES */
+button.whatsapp { border: none; cursor: pointer; }
+.wa-panel { position: fixed; left: 24px; bottom: 90px; width: 310px; max-width: calc(100vw - 48px); background: #fff; border-radius: 14px; box-shadow: 0 10px 34px rgba(0,0,0,.3); overflow: hidden; z-index: 26; }
+.wa-cab { background: #25d366; color: #073b1c; display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; }
+.wa-cab strong { display: block; font-size: 17px; }
+.wa-cab small { font-size: 13px; }
+.wa-x { background: rgba(255,255,255,.55); border: none; width: 30px; height: 30px; border-radius: 50%; cursor: pointer; font-size: 14px; }
+.wa-item { display: flex; align-items: center; gap: 12px; padding: 11px 16px; text-decoration: none; border-bottom: 1px solid var(--borde); }
+.wa-item:last-child { border-bottom: none; }
+.wa-item:hover { background: #eefaf2; }
+.wa-datos { flex: 1; display: flex; flex-direction: column; line-height: 1.3; }
+.wa-datos small { color: #5b6770; font-size: 12px; }
+.wa-item i { color: #25d366; font-style: normal; font-size: 22px; }
+.avatar { display: inline-block; width: 46px; height: 46px; border-radius: 50%; overflow: hidden; flex: none; background: #fff; border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.25); }
+.avatar svg, .avatar img { width: 100%; height: 100%; display: block; }
+.avatar-logo img { object-fit: contain; }
+
+/* NOSOTROS */
+.nosotros-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 24px; align-items: start; }
+.nosotros-texto, .nosotros-chat { background: #fff; border: 1px solid var(--borde); border-radius: 12px; padding: 28px; }
+.nosotros-texto h2 { margin-bottom: 12px; }
+.nosotros-texto h3, .nosotros-chat h3 { color: var(--azul-oscuro); margin: 18px 0 8px; }
+.nosotros-chat h3 { margin-top: 0; }
+.nosotros-texto p { margin-bottom: 6px; }
+.nosotros-texto .boton { margin-top: 16px; }
+.servicios { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+.servicios li { background: #eef2e6; color: var(--azul-oscuro); padding: 7px 14px; border-radius: 20px; font-weight: 700; font-size: 14px; }
+.asistentes { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
+.asistente { display: flex; align-items: center; gap: 14px; padding: 12px; border: 1px solid var(--borde); border-radius: 12px; text-decoration: none; transition: .2s; }
+.asistente:hover { border-color: #25d366; box-shadow: 0 4px 14px rgba(37,211,102,.25); transform: translateY(-2px); }
+.asistente .avatar { width: 68px; height: 68px; }
+.asistente span:last-child { display: flex; flex-direction: column; line-height: 1.35; }
+.asistente b { font-size: 18px; color: var(--azul-oscuro); }
+.asistente small { color: #5b6770; }
+.asistente em { font-style: normal; color: #1e8f4e; font-weight: 700; font-size: 14px; }
+@media (max-width: 900px) { .nosotros-grid { grid-template-columns: 1fr; } }
+
+/* EQUIPO DE VENTAS (tarjetas) */
+.equipo h2 { text-align: center; border: none; padding: 0; font-size: 28px; margin-bottom: 24px; }
+.equipo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; }
+.equipo-card { background: #fff; border: 1px solid var(--borde); border-top: 4px solid var(--azul); border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 2px 8px rgba(0,0,0,.05); }
+.equipo-cab { display: flex; align-items: center; gap: 12px; }
+.equipo-cab .avatar { width: 44px; height: 44px; box-shadow: none; border: 1px solid var(--borde); }
+.equipo-cab h3 { font-size: 16px; color: #2d3a46; margin: 0 0 3px; }
+.equipo-badge { background: #eef2e6; color: var(--azul-oscuro); font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 20px; }
+.equipo-dato { display: flex; align-items: center; gap: 10px; font-size: 14px; color: #4a5560; word-break: break-all; }
+.equipo-dato i { width: 28px; height: 28px; flex: none; border-radius: 50%; background: #eef2e6; display: inline-flex; align-items: center; justify-content: center; font-style: normal; font-size: 13px; }
+.equipo-botones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: auto; padding-top: 14px; }
+.equipo-botones a { text-align: center; text-decoration: none; font-size: 12.5px; font-weight: 700; padding: 9px 4px; border-radius: 5px; border: 1px solid var(--azul); }
+.eb-llamar { background: var(--azul); color: #fff; }
+.eb-llamar:hover { background: var(--azul-oscuro); }
+.equipo-botones .eb-wa { background: #25d366; border-color: #25d366; color: #fff; }
+.eb-wa:hover { background: #1fb957; }
+.eb-correo { background: #fff; color: var(--azul); }
+.eb-correo:hover { background: #eef2e6; }
+.nosotros-texto h3[id] { scroll-margin-top: 20px; }
+
+/* FILA DE ICONOS */
+.franja { margin-top: 24px; }
+.franja-iconos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.franja-item { display: flex; align-items: center; gap: 12px; background: #fff; border: 1px solid var(--borde); border-radius: 10px; padding: 12px 14px; text-decoration: none; transition: .2s; }
+.franja-item:hover { border-color: var(--acento); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,.1); }
+.franja-ico { width: 46px; height: 46px; flex: none; border-radius: 50%; background: #eef2e6; display: flex; align-items: center; justify-content: center; font-size: 22px; }
+.franja-item b { display: block; font-size: 14px; color: var(--azul-oscuro); line-height: 1.2; }
+.franja-item small { color: #6b7782; font-size: 12px; line-height: 1.3; display: block; margin-top: 2px; }
+@media (max-width: 900px) { .franja-iconos { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 460px) { .franja-iconos { grid-template-columns: 1fr; } }
+
+/* CARRUSEL DE MARCAS */
+.marcas-pista { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.marcas-carril { display: flex; gap: 18px; width: max-content; animation: marcas 40s linear infinite; }
+.marca-item { width: 180px; height: 100px; flex: none; background: #fff; border: 1px solid var(--borde); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 38px; }
+.marca-item img { max-width: 86%; max-height: 72%; object-fit: contain; }
+@keyframes marcas { to { transform: translateX(calc(-50% - 9px)); } }
+@media (prefers-reduced-motion: reduce) { .marcas-carril { animation: none; } .marcas-pista { overflow-x: auto; } }
+
+/* El carrusel ocupa la misma altura que el menú lateral */
+.portada .carrusel { height: 100%; }
+.portada .slides { height: 100%; }
+
+.equipo-botones a { white-space: nowrap; display: flex; align-items: center; justify-content: center; }
+
+/* ===== NOSOTROS: contactos al lado ===== */
+.nosotros-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px; align-items: start; }
+.nosotros-grid .equipo h2 { text-align: left; font-size: 22px; padding-left: 12px; border-left: 5px solid var(--acento); margin-bottom: 16px; }
+.nosotros-grid .equipo-grid { grid-template-columns: 1fr; }
+@media (max-width: 900px) { .nosotros-grid { grid-template-columns: 1fr; } }
+
+/* ===== REFERENCIAS: dibujos de relay ===== */
+.ref-dib { height: 64px; width: auto; max-width: 140px; object-fit: contain; background: #fff; border: 1px solid var(--borde); border-radius: 6px; padding: 2px; cursor: zoom-in; display: block; }
+.ref-dib:hover { border-color: var(--acento); }
+.vista.vista-dib { display: block; max-width: 520px; text-align: center; }
+.vista-dib img { max-width: 100%; max-height: 62vh; background: #fff; border-radius: 8px; }
+.vista-dib p { margin-top: 10px; color: var(--azul-oscuro); }
+
+/* ===== NAVIDAD: copos de nieve cayendo ===== */
+.nv-copo { height: var(--s); opacity: .85; animation-name: nv-nieve; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239cc4ea' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7'/%3E%3Cpath d='M9.5 3.8L12 6l2.500-2.200M9.500 20.200L12 18l2.500 2.200M2.500 9.600l3.200.8-.8 3.100M21.500 14.400l-3.200-.8.8-3.100M2.500 14.400l3.200-.8-.8-3.100M21.500 9.600l-3.200.8.8 3.100' stroke-width='1.400'/%3E%3C/svg%3E"); }
+@keyframes nv-nieve {
+  0%   { transform: translate(0, -8vh) rotate(0deg); }
+  25%  { transform: translate(var(--w), 25vh) rotate(45deg); }
+  50%  { transform: translate(0, 55vh) rotate(90deg); }
+  75%  { transform: translate(calc(var(--w) * -1), 85vh) rotate(135deg); }
+  100% { transform: translate(0, 115vh) rotate(180deg); }
+}
+
+/* ===== NAVIDAD: nieve acumulada en esquinas de títulos y tarjetas ===== */
+body.navidad-on :is(.contenedor > h1, .contenedor > h2, .menu-titulo, nav, .producto:nth-child(4n+2), .categoria:nth-child(3n+1),
+  .franja-item:nth-child(4n+1), .equipo-card:nth-child(odd), .nosotros-texto, .info-contacto, .equipo > h2) { position: relative; }
+body.navidad-on :is(.contenedor > h1, .contenedor > h2, .menu-titulo, nav, .producto:nth-child(4n+2), .categoria:nth-child(3n+1),
+  .franja-item:nth-child(4n+1), .equipo-card:nth-child(odd), .nosotros-texto, .info-contacto, .equipo > h2)::before {
+  content: ""; position: absolute; top: -10px; left: 10px; width: 62px; height: 13px; pointer-events: none; z-index: 2;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 16'%3E%3Cpath d='M0 16C0 9 5 6 10 8C12 2 22 0 28 5C34 1 44 2 48 7C54 4 64 6 66 11C72 9 80 11 80 16Z' fill='%23fff' stroke='%23b9d2e8' stroke-width='1'/%3E%3C/svg%3E") no-repeat; background-size: 100% 100%; filter: drop-shadow(0 1px 1px rgba(80, 110, 140, .3)); }
+body.navidad-on :is(.contenedor > h1, .contenedor > h2, .equipo > h2)::before { left: -4px; width: 58px; top: -9px; }
+body.navidad-on nav::before { left: 5%; width: 90px; height: 15px; top: -9px; }
+body.navidad-on :is(.menu-titulo, .producto:nth-child(4n+2), .info-contacto)::before { left: auto; right: 16px; width: 54px; }
+body.navidad-on .nosotros-texto::before { left: 26px; width: 78px; height: 15px; }
+body.navidad-on .categorias .categoria:nth-child(3n+1)::before, body.navidad-on .franja-item:nth-child(4n+1)::before { width: 50px; height: 11px; top: -8px; }
+
+/* Fotos de producto con fondo blanco: se funden con el recuadro */
+.imagen-producto img, .vp-imagen img { mix-blend-mode: multiply; }
+
+/* FICHA TÉCNICA (vista previa) */
+.ficha { width: 100%; border-collapse: collapse; font-size: 13px; margin: 6px 0 2px; }
+.ficha tr { border-bottom: 1px solid var(--borde); }
+.ficha th { text-align: left; color: #5b6770; font-weight: 600; padding: 4px 10px 4px 0; white-space: nowrap; width: 1%; }
+.ficha td { padding: 4px 0; font-weight: 700; color: var(--azul-oscuro); }
+.ficha-nota { display: block; color: #6b7782; font-size: 12px; margin-bottom: 6px; line-height: 1.35; }
+
+/* Marcas: solo el carrusel, justo debajo del banner */
+.marcas { padding-top: 6px; padding-bottom: 6px; }
+.marcas-pista { pointer-events: none; }
+
+/* Diapositivas de ofertas con foto del producto */
+.slide.promo { background: linear-gradient(120deg, #44502f 0%, #66784a 60%, #8a9a5b 100%); justify-content: space-between; gap: 30px; }
+.promo-texto { flex: 1; min-width: 0; }
+.promo-badge { display: inline-block; background: var(--acento); color: #fff; font-weight: 700; font-size: 14px; padding: 5px 14px; border-radius: 20px; margin-bottom: 14px; }
+.promo-precio { margin: 4px 0 22px; }
+.promo-precio b { font-size: 40px; }
+.promo-precio del { opacity: .75; font-size: 20px; margin-left: 10px; }
+.promo-img { flex: none; width: min(44%, 360px); height: 340px; background: #fff; border-radius: 16px; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 28px rgba(0,0,0,.28); }
+.promo-img img { max-width: 92%; max-height: 92%; object-fit: contain; }
+@media (max-width: 900px) {
+  .slide.promo { flex-direction: column; text-align: center; padding: 26px 50px 44px; }
+  .promo-img { width: 100%; max-width: 280px; height: 200px; }
+  .promo-precio b { font-size: 32px; }
+}
+.slide.promo .promo-precio, .slide.promo .promo-precio b, .slide.promo .promo-precio del { color: #fff; }
+.slide.promo .promo-precio del { color: #e4ebd3; }
+
+// ==========================================
+// CATEGORÍAS (para agregar una nueva, copia una línea y cámbiala)
+// ==========================================
+const categorias = [
+  { clave: "aceites",      nombre: "Aceites de motor",             icono: "🛢️", desc: "Lubricantes para tu motor." },
+  { clave: "reguladores",  nombre: "Reguladores de alternador",    icono: "🔌", desc: "Control de voltaje y carga." },
+  { clave: "pintura",      nombre: "Pintura en spray",             icono: "🎨", desc: "Acabados para tu vehículo." },
+  { clave: "portabrochas", nombre: "Porta brochas de motor de arranque", icono: "⚙️", desc: "Repuestos para el arranque." },
+  { clave: "balineras",    nombre: "Balineras de alternador",      icono: "🔘", desc: "Rodamientos de calidad." },
+  { clave: "brochas",      nombre: "Brochas para alternador",      icono: "🖌️", desc: "Carbones y brochas." },
+  { clave: "baterias",     nombre: "Baterías para auto",           icono: "🔋", desc: "Energía confiable." },
+  { clave: "bombillos",    nombre: "Bombillos",                    icono: "💡", desc: "Luces halógenas y LED." },
+  { clave: "llaves",       nombre: "Llaves abiertas y cerradas",   icono: "🔧", desc: "Herramientas de taller." },
+  { clave: "ambientadores",nombre: "Ambientadores",                icono: "🌸", desc: "Aromas para tu auto." }
+];
+function nombreCategoria(clave) {
+  const c = categorias.find(x => x.clave === clave);
+  return c ? c.nombre : clave;
+}
+
+// ==========================================
+// DATOS DE LOS PRODUCTOS (precios ficticios en balboas)
+// ==========================================
+const productosBase = [
+  { id: 1,  nombre: "Aceite sintético 10W-30",       categoria: "aceites",       icono: "🛢️", precio: 9.50,  descripcion: "Aceite sintético para motor, 1 cuarto." },
+  { id: 2,  nombre: "Aceite mineral 20W-50",         categoria: "aceites",       icono: "🛢️", precio: 24.00, precioAnterior: 28, descripcion: "Aceite mineral para motor, 1 galón." },
+  { id: 36, nombre: "Aceite Mobil Special 10W-30", categoria: "aceites", icono: "🛢️", imagen: "imagenes/aceite-mobil-special-10w30.jpg", precio: 6.50, descripcion: "Mezcla sintética para motor a gasolina que cumple los requisitos de garantía. Viscosidad SAE 10W-30. Presentación: 1 cuarto (946 mL)." },
+  { id: 37, nombre: "Aceite Castrol GTX Diesel 15W-40", categoria: "aceites", icono: "🛢️", imagen: "imagenes/aceite-castrol-gtx-diesel-15w40.jpg", precio: 7.50, descripcion: "Aceite para motor diésel que ayuda a extender la vida del motor. Viscosidad SAE 15W-40, clasificación CI-4. Presentación: 1 cuarto (946 mL)." },
+  { id: 38, nombre: "Aceite Castrol GTX High Mileage 20W-50", categoria: "aceites", icono: "🛢️", imagen: "imagenes/aceite-castrol-gtx-high-mileage-20w50.jpg", precio: 7.25, descripcion: "Mezcla sintética para motores de alto kilometraje. Viscosidad SAE 20W-50. Presentación: 1 cuarto (946 mL)." },
+  { id: 39, nombre: "Aceite Castrol GTX 20W-50", categoria: "aceites", icono: "🛢️", imagen: "imagenes/aceite-castrol-gtx-20w50.jpg", precio: 6.25, precioAnterior: 7.0, descripcion: "Protección superior contra lodos para motores a gasolina. Viscosidad SAE 20W-50. Presentación: 1 cuarto (946 mL)." },
+  { id: 40, nombre: "Aceite Castrol Magnatec 20W-50", categoria: "aceites", icono: "🛢️", imagen: "imagenes/aceite-castrol-magnatec-20w50.jpg", precio: 8.00, descripcion: "Protección instantánea desde el arranque. Viscosidad SAE 20W-50, especificación API SN. Presentación: 1 cuarto (946 mL)." },
+  { id: 41, nombre: "Aceite Pennzoil 5W-30", categoria: "aceites", icono: "🛢️", imagen: "imagenes/aceite-pennzoil-5w30.jpg", precio: 6.75, descripcion: "Mantiene tu motor limpio y con buena respuesta. Para motores a gasolina. Viscosidad SAE 5W-30. Presentación: 1 cuarto (946 mL)." },
+  { id: 42, nombre: "Aceite Pennzoil Platinum 5W-20 (full sintético)", categoria: "aceites", icono: "🛢️", imagen: "imagenes/aceite-pennzoil-platinum-5w20.jpg", precio: 9.50, descripcion: "Full sintético hecho a partir de gas natural, para protección completa y máximo rendimiento. SAE 5W-20, dexos1. Presentación: 1 cuarto (946 mL)." },
+  { id: 43, nombre: "Aceite Mobil Super Synthetic 10W-30", categoria: "aceites", icono: "🛢️", imagen: "imagenes/aceite-mobil-super-synthetic-10w30.jpg", precio: 8.75, precioAnterior: 9.75, descripcion: "Full sintético con protección a altas temperaturas para una larga vida del motor, en vehículos de todas las edades. SAE 10W-30. Presentación: 1 cuarto (946 mL)." },
+  { id: 44, nombre: "Aceite Mobil Full Synthetic 10W-30", categoria: "aceites", icono: "🛢️", imagen: "imagenes/aceite-mobil-full-synthetic-10w30.jpg", precio: 9.25, descripcion: "Full sintético con protección garantizada: hasta 1.5X más duración que un aceite convencional, según el envase. SAE 10W-30. Presentación: 1 cuarto (946 mL)." },
+  { id: 45, nombre: "Aceite Mobil Super Synthetic 5W-30", categoria: "aceites", icono: "🛢️", imagen: "imagenes/aceite-mobil-super-synthetic-5w30.jpg", precio: 8.75, descripcion: "Full sintético con protección a altas temperaturas para una larga vida del motor. SAE 5W-30, dexos1. Presentación: 1 cuarto (946 mL)." },
+  { id: 3,  nombre: "Regulador de alternador 12V",   categoria: "reguladores",   icono: "🔌", precio: 22.00, descripcion: "Regulador de voltaje para alternador." },
+  { id: 4,  nombre: "Regulador universal 14V",       categoria: "reguladores",   icono: "🔌", precio: 15.00, precioAnterior: 19, descripcion: "Regulador compatible con varios modelos." },
+  { id: 27, nombre: "Regulador de alternador IN256C (12 V)", categoria: "reguladores", icono: "🔌", imagen: "imagenes/reg-in256c.jpg", precio: 24.00, descripcion: "Regulador de voltaje de 12 V con disipador de aletas y porta brochas integrado. La calidad de tu auto no tiene precio." },
+  { id: 28, nombre: "Regulador de alternador IN6015C (12 V)", categoria: "reguladores", icono: "🔌", imagen: "imagenes/reg-in6015c.jpg", precio: 28.50, descripcion: "Regulador de 12 V con conector de 4 pines y base de fijación reforzada. Calidad que se nota, carga que no falla." },
+  { id: 29, nombre: "Regulador de alternador D2206C (12 V)", categoria: "reguladores", icono: "🔌", imagen: "imagenes/reg-d2206c.jpg", precio: 32.00, descripcion: "Regulador de 12 V con conector de varios pines y porta brochas incluido. Tu alternador en buenas manos, a un precio justo." },
+  { id: 30, nombre: "Regulador de alternador IN302C (12 V)", categoria: "reguladores", icono: "🔌", imagen: "imagenes/reg-in302c.jpg", precio: 22.00, descripcion: "Regulador de 12 V con disipador de aluminio de aletas para trabajar más fresco. Rendimiento confiable, calidad-precio." },
+  { id: 31, nombre: "Regulador de alternador M550C (24 V)", categoria: "reguladores", icono: "🔌", imagen: "imagenes/reg-m550c.jpg", precio: 38.00, descripcion: "Regulador de 24 V con porta brochas azul y conector compacto. Fuerza y estabilidad para sistemas eléctricos de 24 V." },
+  { id: 32, nombre: "Regulador de alternador IN215C (24 V)", categoria: "reguladores", icono: "🔌", imagen: "imagenes/reg-in215c.jpg", precio: 35.00, descripcion: "Regulador de 24 V con disipador de aletas y conector de 3 pines. Calidad y precio, sin sorpresas en el camino." },
+  { id: 33, nombre: "Regulador de alternador IN441C (12 V)", categoria: "reguladores", icono: "🔌", imagen: "imagenes/reg-in441c.jpg", precio: 26.00, precioAnterior: 30, descripcion: "Regulador de 12 V con conector de 3 pines y disipador de aletas. Calidad-precio que cuida tu batería." },
+  { id: 34, nombre: "Regulador de alternador DE608 (12 V)", categoria: "reguladores", icono: "🔌", imagen: "imagenes/reg-de608.jpg", precio: 19.50, precioAnterior: 23, descripcion: "Regulador de 12 V con terminales D+, FLD y tierra. Repuesto confiable: la calidad de tu auto no tiene precio." },
+  { id: 35, nombre: "Regulador de alternador IN6011 (12 V)", categoria: "reguladores", icono: "🔌", imagen: "imagenes/reg-in6011.jpg", precio: 27.00, descripcion: "Regulador de 12 V con conector de 3 pines y base con orejas de fijación. Instálalo y olvídate de las fallas de carga." },
+  { id: 5, nombre: "Spray ABRO negro", categoria: "pintura", icono: "🎨", imagen: "imagenes/spray-negro.jpg", precio: 4.50, descripcion: "Color negro. Uso general, secado rápido, interior y exterior." },
+  { id: 21, nombre: "Spray ABRO blanco", categoria: "pintura", icono: "🎨", imagen: "imagenes/spray-blanco.jpg", precio: 4.50, descripcion: "Color blanco. Uso general, secado rápido, interior y exterior." },
+  { id: 6, nombre: "Spray ABRO rojo", categoria: "pintura", icono: "🎨", imagen: "imagenes/spray-rojo.jpg", precio: 4.50, descripcion: "Color rojo. Uso general, secado rápido, interior y exterior." },
+  { id: 26, nombre: "Spray ABRO azul", categoria: "pintura", icono: "🎨", imagen: "imagenes/spray-azul.jpg", precio: 4.50, descripcion: "Color azul. Uso general, secado rápido, interior y exterior." },
+  { id: 25, nombre: "Spray ABRO amarillo", categoria: "pintura", icono: "🎨", imagen: "imagenes/spray-amarillo.jpg", precio: 4.50, descripcion: "Color amarillo. Uso general, secado rápido, interior y exterior." },
+  { id: 23, nombre: "Spray ABRO verde", categoria: "pintura", icono: "🎨", imagen: "imagenes/spray-verde.jpg", precio: 4.50, descripcion: "Color verde. Uso general, secado rápido, interior y exterior." },
+  { id: 24, nombre: "Spray ABRO verde fluorescente", categoria: "pintura", icono: "🎨", imagen: "imagenes/spray-verde-fluorescente.jpg", precio: 5.25, descripcion: "Color verde fluorescente. Ideal para señalizar. Uso general, secado rápido, interior y exterior." },
+  { id: 22, nombre: "Spray ABRO naranja fluorescente", categoria: "pintura", icono: "🎨", imagen: "imagenes/spray-naranja-fluorescente.jpg", precio: 5.25, descripcion: "Color naranja fluorescente. Ideal para señalizar. Uso general, secado rápido, interior y exterior." },
+  { id: 7,  nombre: "Porta brochas de arranque",     categoria: "portabrochas",  icono: "⚙️", precio: 12.00, descripcion: "Porta brochas para motor de arranque." },
+  { id: 8,  nombre: "Porta brochas universal",       categoria: "portabrochas",  icono: "⚙️", precio: 10.00, precioAnterior: 13, descripcion: "Repuesto para varios motores de arranque." },
+  { id: 9,  nombre: "Balinera 6203 de alternador",   categoria: "balineras",     icono: "🔘", precio: 6.50,  descripcion: "Rodamiento sellado para alternador." },
+  { id: 10, nombre: "Balinera 6303 de alternador",   categoria: "balineras",     icono: "🔘", precio: 7.50,  descripcion: "Rodamiento reforzado para alternador." },
+  { id: 70, nombre: "Balinera 629D de alternador", categoria: "balineras", icono: "🔘", imagen: "imagenes/balinera-629d.jpg", precio: 12.00, descripcion: "La más compacta de la serie: rodamiento sellado y ligero para un giro suave del alternador. Medidas: 26 × 10 × 8 mm (exterior × interior × altura).", ficha: [["Código", "629D"], ["Diámetro exterior", "26 mm"], ["Diámetro interior", "10 mm"], ["Altura", "8 mm"]] },
+  { id: 71, nombre: "Balinera 6002-WRS de alternador", categoria: "balineras", icono: "🔘", imagen: "imagenes/balinera-6002wrs.jpg", precio: 9.00, precioAnterior: 12, descripcion: "Sello de goma doble para trabajar limpia y sin ruidos, kilómetro tras kilómetro. Medidas: 32 × 15 × 11 mm (exterior × interior × altura).", ficha: [["Código", "6002-WRS"], ["Diámetro exterior", "32 mm"], ["Diámetro interior", "15 mm"], ["Altura", "11 mm"]] },
+  { id: 72, nombre: "Balinera B10-5D de alternador", categoria: "balineras", icono: "🔘", imagen: "imagenes/balinera-b10-5d.jpg", precio: 12.00, descripcion: "Rodamiento sellado Kotaki de ajuste preciso, pensada para un alternador que no se detiene. Medidas: 27 × 10 × 11 mm (exterior × interior × altura).", ficha: [["Código", "B10-5D"], ["Diámetro exterior", "27 mm"], ["Diámetro interior", "10 mm"], ["Altura", "11 mm"]] },
+  { id: 73, nombre: "Balinera 336D de alternador", categoria: "balineras", icono: "🔘", imagen: "imagenes/balinera-336d.jpg", precio: 9.00, precioAnterior: 12, descripcion: "Robusta y de gran diámetro, soporta el trabajo duro del alternador sin quejarse. Medidas: 46 × 15 × 14 mm (exterior × interior × altura).", ficha: [["Código", "336D"], ["Diámetro exterior", "46 mm"], ["Diámetro interior", "15 mm"], ["Altura", "14 mm"]] },
+  { id: 74, nombre: "Balinera B8-85D de alternador", categoria: "balineras", icono: "🔘", imagen: "imagenes/balinera-b8-85d.jpg", precio: 12.00, descripcion: "Pequeña pero resistente: giro suave y sellado que protege del polvo y la humedad. Medidas: 23 × 8 × 14 mm (exterior × interior × altura).", ficha: [["Código", "B8-85D"], ["Diámetro exterior", "23 mm"], ["Diámetro interior", "8 mm"], ["Altura", "14 mm"]] },
+  { id: 75, nombre: "Balinera 3480 de alternador", categoria: "balineras", icono: "🔘", imagen: "imagenes/balinera-3480.jpg", precio: 12.00, descripcion: "La más alta del grupo, con sello azul y mayor superficie de apoyo para un funcionamiento estable. Medidas: 38 × 15 × 19 mm (exterior × interior × altura).", ficha: [["Código", "3480"], ["Diámetro exterior", "38 mm"], ["Diámetro interior", "15 mm"], ["Altura", "19 mm"]] },
+  { id: 76, nombre: "Balinera 279D de alternador", categoria: "balineras", icono: "🔘", imagen: "imagenes/balinera-279d.jpg", precio: 12.00, descripcion: "Rodamiento Kotaki de buen balance entre tamaño y resistencia para tu alternador. Medidas: 35 × 15 × 13 mm (exterior × interior × altura).", ficha: [["Código", "279D"], ["Diámetro exterior", "35 mm"], ["Diámetro interior", "15 mm"], ["Altura", "13 mm"]] },
+  { id: 11, nombre: "Juego de brochas de alternador",categoria: "brochas",       icono: "🖌️", precio: 8.00,  descripcion: "Brochas de carbón para alternador." },
+  { id: 12, nombre: "Brochas de alternador universal",categoria: "brochas",      icono: "🖌️", precio: 6.00,  precioAnterior: 8, descripcion: "Par de brochas de larga duración." },
+  { id: 13, nombre: "Batería 12V 55Ah",              categoria: "baterias",      icono: "🔋", precio: 95.00, descripcion: "Batería para auto compacto." },
+  { id: 14, nombre: "Batería 12V 70Ah",              categoria: "baterias",      icono: "🔋", precio: 120.00, precioAnterior: 135, descripcion: "Batería para sedán y SUV." },
+  {id: 46, nombre: "Batería Tasco Valu Plus 22NF", categoria: "baterias", icono: "🔋", imagen: "imagenes/bateria-22nf.jpg", precio: 78.0, descripcion: "12 V · 60 Ah · CA 550 · CCA 440 · RC 65. Garantía de 12 meses – los primeros 3 meses al 100%.", ficha: [["Voltios", "12 V"], ["Amp/Hr", "60"], ["CA", "550"], ["CCA", "440"], ["RC", "65"], ["Garantía", "12 meses – los primeros 3 meses al 100%"], ["Largo", "9 7/16 pulg."], ["Ancho", "5 1/2 pulg."], ["Alto", "9 1/4 pulg."]]},
+  {id: 47, nombre: "Batería Tasco Valu Plus 30H", categoria: "baterias", icono: "🔋", imagen: "imagenes/bateria-30h.jpg", precio: 135.0, descripcion: "12 V · 100 Ah · CA 1000 · CCA 800 · RC 150. Garantía de 12 meses – los primeros 3 meses al 100%.", ficha: [["Voltios", "12 V"], ["Amp/Hr", "100"], ["CA", "1000"], ["CCA", "800"], ["RC", "150"], ["Garantía", "12 meses – los primeros 3 meses al 100%"], ["Largo", "13 1/2 pulg."], ["Ancho", "6 13/16 pulg."], ["Alto", "9 1/4 pulg."]]},
+  {id: 48, nombre: "Batería Tasco Valu Plus 27HDF", categoria: "baterias", icono: "🔋", imagen: "imagenes/bateria-27hdf.jpg", precio: 110.0, descripcion: "12 V · 80 Ah · CA 800 · CCA 650 · RC 110. Garantía de 12 meses – los primeros 3 meses al 100%.", ficha: [["Voltios", "12 V"], ["Amp/Hr", "80"], ["CA", "800"], ["CCA", "650"], ["RC", "110"], ["Garantía", "12 meses – los primeros 3 meses al 100%"], ["Largo", "12 pulg."], ["Ancho", "6 3/4 pulg."], ["Alto", "8 3/4 pulg."]]},
+  {id: 49, nombre: "Batería Tasco Valu Plus VW12", categoria: "baterias", icono: "🔋", imagen: "imagenes/bateria-vw12.jpg", precio: 85.0, descripcion: "12 V · 60 Ah · CA 500 · CCA 400 · RC 80. Garantía de 12 meses – los primeros 3 meses al 100%.", ficha: [["Voltios", "12 V"], ["Amp/Hr", "60"], ["CA", "500"], ["CCA", "400"], ["RC", "80"], ["Garantía", "12 meses – los primeros 3 meses al 100%"], ["Largo", "9 9/16 pulg."], ["Ancho", "6 13/16 pulg."], ["Alto", "6 13/16 pulg."]]},
+  {id: 50, nombre: "Batería Tasco Valu Plus 24HD", categoria: "baterias", icono: "🔋", imagen: "imagenes/bateria-24hd.jpg", precio: 92.0, precioAnterior: 99, descripcion: "12 V · 70 Ah · CA 685 · CCA 550 · RC 90. Garantía de 12 meses – los primeros 3 meses al 100%.", ficha: [["Voltios", "12 V"], ["Amp/Hr", "70"], ["CA", "685"], ["CCA", "550"], ["RC", "90"], ["Garantía", "12 meses – los primeros 3 meses al 100%"], ["Largo", "10 1/4 pulg."], ["Ancho", "6 3/4 pulg."], ["Alto", "8 7/8 pulg."]]},
+  {id: 51, nombre: "Batería Tasco Valu Plus 31T", categoria: "baterias", icono: "🔋", imagen: "imagenes/bateria-31t.jpg", precio: 140.0, precioAnterior: 150, descripcion: "12 V · 100 Ah · CA 1000 · CCA 800 · RC 150. Garantía de 12 meses – los primeros 3 meses al 100%.", ficha: [["Voltios", "12 V"], ["Amp/Hr", "100"], ["CA", "1000"], ["CCA", "800"], ["RC", "150"], ["Garantía", "12 meses – los primeros 3 meses al 100%"], ["Largo", "13 1/2 pulg."], ["Ancho", "6 13/16 pulg."], ["Alto", "9 1/4 pulg."]]},
+  {id: 52, nombre: "Batería Tasco Valu Plus 27HD", categoria: "baterias", icono: "🔋", imagen: "imagenes/bateria-27hd.jpg", precio: 105.0, descripcion: "12 V · 80 Ah · CA 800 · CCA 650 · RC 110. Garantía de 12 meses – los primeros 3 meses al 100%.", ficha: [["Voltios", "12 V"], ["Amp/Hr", "80"], ["CA", "800"], ["CCA", "650"], ["RC", "110"], ["Garantía", "12 meses – los primeros 3 meses al 100%"], ["Largo", "12 pulg."], ["Ancho", "6 3/4 pulg."], ["Alto", "8 3/4 pulg."]]},
+  {id: 53, nombre: "Batería Tasco Valu Plus 24C", categoria: "baterias", icono: "🔋", imagen: "imagenes/bateria-24c.jpg", precio: 82.0, descripcion: "12 V · 60 Ah · CA 600 · CCA 475 · RC 70. Garantía de 12 meses – los primeros 3 meses al 100%.", ficha: [["Voltios", "12 V"], ["Amp/Hr", "60"], ["CA", "600"], ["CCA", "475"], ["RC", "70"], ["Garantía", "12 meses – los primeros 3 meses al 100%"], ["Largo", "10 1/4 pulg."], ["Ancho", "6 3/4 pulg."], ["Alto", "8 7/8 pulg."]]},
+  {id: 54, nombre: "Batería Tasco Valu Plus NS60L", categoria: "baterias", icono: "🔋", imagen: "imagenes/bateria-ns60l.jpg", precio: 78.0, descripcion: "12 V · 60 Ah · CA 550 · CCA 440 · RC 65. Garantía de 12 meses – los primeros 3 meses al 100%.", ficha: [["Voltios", "12 V"], ["Amp/Hr", "60"], ["CA", "550"], ["CCA", "440"], ["RC", "65"], ["Garantía", "12 meses – los primeros 3 meses al 100%"], ["Largo", "9 7/16 pulg."], ["Ancho", "5 1/2 pulg."], ["Alto", "9 1/4 pulg."]]},
+  {id: 55, nombre: "Batería Tasco Valu Plus NS40Z", categoria: "baterias", icono: "🔋", imagen: "imagenes/bateria-ns40z.jpg", precio: 62.0, descripcion: "12 V · 50 Ah · CA 500 · CCA 425 · RC 60. Garantía de 12 meses – los primeros 3 meses al 100%.", ficha: [["Voltios", "12 V"], ["Amp/Hr", "50"], ["CA", "500"], ["CCA", "425"], ["RC", "60"], ["Garantía", "12 meses – los primeros 3 meses al 100%"], ["Largo", "7 3/4 pulg."], ["Ancho", "5 1/8 pulg."], ["Alto", "9 pulg."]]},
+  {id: 56, nombre: "Batería Tasco Valu Plus 58", categoria: "baterias", icono: "🔋", imagen: "imagenes/bateria-58.jpg", precio: 85.0, descripcion: "12 V · 60 Ah · CA 500 · CCA 400 · RC 80. Garantía de 12 meses – los primeros 3 meses al 100%.", ficha: [["Voltios", "12 V"], ["Amp/Hr", "60"], ["CA", "500"], ["CCA", "400"], ["RC", "80"], ["Garantía", "12 meses – los primeros 3 meses al 100%"], ["Largo", "9 9/16 pulg."], ["Ancho", "6 13/16 pulg."], ["Alto", "6 13/16 pulg."]]},
+  { id: 15, nombre: "Bombillo H4 halógeno",          categoria: "bombillos",     icono: "💡", precio: 5.00,  descripcion: "Luz delantera, par de bombillos." },
+  { id: 16, nombre: "Bombillo LED H7",               categoria: "bombillos",     icono: "💡", precio: 18.00, descripcion: "Luz LED blanca de bajo consumo." },
+  { id: 17, nombre: "Juego de llaves combinadas",    categoria: "llaves",        icono: "🔧", precio: 35.00, descripcion: "10 piezas, abiertas y cerradas." },
+  { id: 18, nombre: "Llave abierta 14 mm",           categoria: "llaves",        icono: "🔧", precio: 4.00,  descripcion: "Acero cromo vanadio." },
+  { id: 19, nombre: "Ambientador colgante pino",     categoria: "ambientadores", icono: "🌸", precio: 2.00,  descripcion: "Aroma fresco que dura semanas." },
+  { id: 20, nombre: "Ambientador para rejilla",      categoria: "ambientadores", icono: "🌸", precio: 3.50,  precioAnterior: 4.5, descripcion: "Se coloca en la rejilla del aire." },
+  { id: 57, nombre: "Ambientador Godrej aer Power Pocket Berry Rush 10 g", categoria: "ambientadores", icono: "🌸", imagen: "imagenes/ambientador-aer-berry-rush.jpg", precio: 1.00, descripcion: "Transforma tu baño en un espacio fresco y acogedor con el Ambientador para Baño Godrej aer Berry Rush. Este innovador ambientador de 10 g está diseñado para ofrecer una fragancia exquisita y duradera que elimina los malos olores y refresca el ambiente de tu baño. Dura hasta 30 días y brinda protección contra gérmenes." },
+  { id: 58, nombre: "Ambientador Godrej aer Power Pocket Jasmine Floral Delight 10 g", categoria: "ambientadores", icono: "🌸", imagen: "imagenes/ambientador-aer-jasmine-floral-delight.jpg", precio: 1.00, descripcion: "Transforma tu baño en un espacio fresco y acogedor con el Ambientador para Baño Godrej aer Jasmine Floral Delight. Este innovador ambientador de 10 g está diseñado para ofrecer una fragancia exquisita y duradera que elimina los malos olores y refresca el ambiente de tu baño. Dura hasta 30 días." },
+  { id: 59, nombre: "Ambientador Godrej aer Power Pocket Lavender Bloom 10 g", categoria: "ambientadores", icono: "🌸", imagen: "imagenes/ambientador-aer-lavender-bloom.jpg", precio: 1.00, descripcion: "Transforma tu baño en un espacio fresco y acogedor con el Ambientador para Baño Godrej aer Lavender Bloom. Este innovador ambientador de 10 g está diseñado para ofrecer una fragancia exquisita y duradera que elimina los malos olores y refresca el ambiente de tu baño. Dura hasta 30 días." },
+  { id: 60, nombre: "Ambientador Godrej aer Power Pocket Rose Fresh Blossom 10 g", categoria: "ambientadores", icono: "🌸", imagen: "imagenes/ambientador-aer-rose-fresh-blossom.jpg", precio: 1.00, descripcion: "Transforma tu baño en un espacio fresco y acogedor con el Ambientador para Baño Godrej aer Rose Fresh Blossom. Este innovador ambientador de 10 g está diseñado para ofrecer una fragancia exquisita y duradera que elimina los malos olores y refresca el ambiente de tu baño. Dura hasta 30 días." },
+  { id: 61, nombre: "Ambientador Godrej aer Power Pocket Sea Breeze 10 g", categoria: "ambientadores", icono: "🌸", imagen: "imagenes/ambientador-aer-sea-breeze.jpg", precio: 1.00, descripcion: "Transforma tu baño en un espacio fresco y acogedor con el Ambientador para Baño Godrej aer Sea Breeze. Este innovador ambientador de 10 g está diseñado para ofrecer una fragancia exquisita y duradera que elimina los malos olores y refresca el ambiente de tu baño. Dura hasta 30 días." },
+  { id: 62, nombre: "Ambientador Godrej aer Power Pocket Tangy Delight 10 g", categoria: "ambientadores", icono: "🌸", imagen: "imagenes/ambientador-aer-tangy-delight.jpg", precio: 1.00, descripcion: "Transforma tu baño en un espacio fresco y acogedor con el Ambientador para Baño Godrej aer Tangy Delight. Este innovador ambientador de 10 g está diseñado para ofrecer una fragancia exquisita y duradera que elimina los malos olores y refresca el ambiente de tu baño. Dura hasta 30 días y brinda protección contra gérmenes." },
+  { id: 63, nombre: "Ambientador Febreze Bathroom Cranberry Crumble 7.5 mL", categoria: "ambientadores", icono: "🌸", imagen: "imagenes/ambientador-febreze-cranberry-crumble.jpg", precio: 4.00, descripcion: "Un aroma a arándano recién horneado para tu baño. Compacto de 7.5 mL, edición limitada Febreze que refresca el ambiente sin esfuerzo." },
+  { id: 64, nombre: "Ambientador Bon Aire Varillas Frutos Rojos 80 mL", categoria: "ambientadores", icono: "🌸", imagen: "imagenes/ambientador-bonaire-varillas-frutos-rojos.jpg", precio: 4.00, descripcion: "Un jardín de frutos rojos en tu hogar. Difusor de varillas de 80 mL que perfuma tu espacio de forma continua, sin enchufes ni complicaciones." },
+  { id: 65, nombre: "Ambientador Bon Aire Varillas Bambú", categoria: "ambientadores", icono: "🌸", imagen: "imagenes/ambientador-bonaire-varillas-bambu.jpg", precio: 4.00, descripcion: "Frescura verde con toque relajante. Difusor de varillas con aroma a bambú para dar calma a tu hogar u oficina." },
+  { id: 66, nombre: "Ambientador Glade Aceites Naturales Hawaiian Breeze (3 repuestos de 21 mL)", categoria: "ambientadores", icono: "🌸", imagen: "imagenes/ambientador-glade-hawaiian-breeze.jpg", precio: 4.00, descripcion: "Una brisa tropical que dura todo el día. 3 repuestos de 21 mL para tu aromatizante eléctrico, con hasta 150 días de aroma." },
+  { id: 67, nombre: "Ambientador Glade Aceites Naturales Mora Radiante (3 repuestos de 21 mL)", categoria: "ambientadores", icono: "🌸", imagen: "imagenes/ambientador-glade-mora-radiante.jpg", precio: 4.00, descripcion: "Frutos del bosque en su punto más intenso. 3 repuestos de 21 mL para tu aromatizante eléctrico, con hasta 150 días de aroma." },
+  { id: 68, nombre: "Ambientador Glade Aceites Naturales Paraíso Azul (3 repuestos de 21 mL)", categoria: "ambientadores", icono: "🌸", imagen: "imagenes/ambientador-glade-paraiso-azul.jpg", precio: 4.00, descripcion: "Sal marina y flores de isla para sentirte de vacaciones en casa. 3 repuestos de 21 mL para tu aromatizante eléctrico, hasta 180 días." },
+  { id: 69, nombre: "Ambientador Air Wick Aceites Esenciales Lirios de Luna y Seda (difusor + repuesto)", categoria: "ambientadores", icono: "🌸", imagen: "imagenes/ambientador-airwick-lirios-luna-seda.jpg", precio: 4.00, descripcion: "Lirios de luna y seda: un aroma floral, suave y elegante. Incluye difusor eléctrico y repuesto de aceites esenciales de base natural, hasta 60 días." }
+];
+
+// Productos agregados desde admin.html (se guardan en LocalStorage)
+function obtenerExtras() {
+  try { return JSON.parse(localStorage.getItem("productosExtra")) || []; }
+  catch (e) { return []; }
+}
+function obtenerEliminados() {
+  try { return JSON.parse(localStorage.getItem("productosEliminados")) || []; }
+  catch (e) { return []; }
+}
+function cargarProductos() {
+  const eliminados = obtenerEliminados();
+  return productosBase.filter(p => !eliminados.includes(p.id)).concat(obtenerExtras());
+}
+let productos = cargarProductos();
+// ---- INVENTARIO (cantidad disponible de cada producto) ----
+const STOCK_INICIAL = 10;   // cantidad por defecto si un producto no tiene "stock"
+function obtenerInventario() {
+  try { return JSON.parse(localStorage.getItem("inventario")) || {}; }
+  catch (e) { return {}; }
+}
+function stockDe(id) {
+  const inv = obtenerInventario();
+  if (inv[id] !== undefined) return inv[id];
+  const p = productos.find(x => x.id === id);
+  return p && p.stock !== undefined ? p.stock : STOCK_INICIAL;
+}
+function fijarStock(id, n) {
+  const inv = obtenerInventario();
+  if (n === null) delete inv[id];
+  else inv[id] = Math.max(0, Math.floor(Number(n)) || 0);
+  localStorage.setItem("inventario", JSON.stringify(inv));
+}
+function descontarInventario(carrito) {
+  carrito.forEach(p => fijarStock(p.id, stockDe(p.id) - p.cantidad));
+}
+function estadoStock(id) {
+  const s = stockDe(id);
+  if (s <= 0) return '<span class="stock agotado-txt">Agotado</span>';
+  if (s <= 3) return `<span class="stock poco">¡Últimas ${s} unidades!</span>`;
+  return `<span class="stock">Disponibles: ${s}</span>`;
+}
+function visual(p) {
+  return p.imagen ? `<img src="${p.imagen}" alt="${escapar(p.nombre)}">` : p.icono;
+}
+const dinero = n => "B/. " + n.toFixed(2);
+const escapar = t => t.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+// ==========================================
+// CARRITO (LocalStorage)
+// ==========================================
+function obtenerCarrito() {
+  try { return JSON.parse(localStorage.getItem("carrito")) || []; }
+  catch (e) { return []; }
+}
+function guardarCarrito(carrito) {
+  localStorage.setItem("carrito", JSON.stringify(carrito));
+}
+function calcularTotal() {
+  return obtenerCarrito().reduce((t, p) => t + p.precio * p.cantidad, 0);
+}
+function mostrarAviso(texto) {
+  const aviso = document.createElement("div");
+  aviso.className = "toast";
+  aviso.textContent = texto;
+  document.body.appendChild(aviso);
+  setTimeout(() => aviso.remove(), 2200);
+}
+function agregarCarrito(id) {
+  const carrito = obtenerCarrito();
+  const producto = productos.find(p => p.id === id);
+  if (!producto) return;
+  const existente = carrito.find(p => p.id === id);
+  const enCarrito = existente ? existente.cantidad : 0;
+  if (stockDe(id) <= 0) { mostrarAviso("Producto agotado"); return; }
+  if (enCarrito + 1 > stockDe(id)) { mostrarAviso("Solo hay " + stockDe(id) + " unidades disponibles"); return; }
+  if (existente) existente.cantidad++;
+  else carrito.push({ id: producto.id, nombre: producto.nombre, icono: producto.icono, imagen: producto.imagen || "", precio: producto.precio, cantidad: 1 });
+  guardarCarrito(carrito);
+  actualizarContador();
+  mostrarAviso(producto.nombre + " agregado al carrito");
+}
+function actualizarContador() {
+  const contador = document.getElementById("contadorCarrito");
+  if (contador) contador.textContent = obtenerCarrito().reduce((n, p) => n + p.cantidad, 0);
+}
+function cambiarCantidad(id, cambio) {
+  let carrito = obtenerCarrito();
+  const producto = carrito.find(p => p.id === id);
+  if (!producto) return;
+  if (cambio > 0 && producto.cantidad + cambio > stockDe(id)) { mostrarAviso("No hay más unidades disponibles"); return; }
+  producto.cantidad += cambio;
+  if (producto.cantidad <= 0) carrito = carrito.filter(p => p.id !== id);
+  guardarCarrito(carrito);
+  mostrarCarrito();
+  actualizarContador();
+}
+function eliminarProducto(id) {
+  if (!confirm("¿Desea eliminar este producto del carrito?")) return;
+  guardarCarrito(obtenerCarrito().filter(p => p.id !== id));
+  mostrarCarrito();
+  actualizarContador();
+}
+function vaciarCarrito() {
+  if (obtenerCarrito().length === 0) { alert("El carrito ya está vacío."); return; }
+  if (confirm("¿Está seguro de vaciar el carrito?")) {
+    localStorage.removeItem("carrito");
+    mostrarCarrito();
+    actualizarContador();
+  }
+}
+// ---- ITBMS (7%), descuento por compra mayor a B/. 100 y resumen ----
+const ITBMS = 0.07;
+const UMBRAL_DESCUENTO = 100;      // si la compra supera este monto, gana descuento
+const DESCUENTO_PORCENTAJE = 10;   // % de descuento en la siguiente compra
+const MESES_CUPON = 3;             // validez del descuento
+const redondear = n => Math.round(n * 100) / 100;
+
+function obtenerCupon() {
+  try {
+    const c = JSON.parse(localStorage.getItem("cupon"));
+    if (c && new Date(c.vence) > new Date()) return c;
+  } catch (e) {}
+  return null;
+}
+function calcularResumen(envio = 0) {
+  const subtotal = calcularTotal();
+  const cupon = obtenerCupon();
+  const descuento = cupon ? redondear(subtotal * cupon.porcentaje / 100) : 0;
+  const base = subtotal - descuento;
+  const itbms = redondear(base * ITBMS);
+  return { subtotal, cupon, descuento, itbms, envio, total: redondear(base + itbms + envio) };
+}
+function filasResumen(r, conEntrega) {
+  return `<div class="linea"><span>Subtotal</span><span>${dinero(r.subtotal)}</span></div>` +
+    (r.descuento ? `<div class="linea"><span>Descuento ${r.cupon.porcentaje}% (compra anterior)</span><span>- ${dinero(r.descuento)}</span></div>` : "") +
+    `<div class="linea"><span>ITBMS (7%)</span><span>${dinero(r.itbms)}</span></div>` +
+    (conEntrega ? `<div class="linea"><span>Entrega</span><span>${dinero(r.envio)}</span></div>` : "") +
+    `<div class="linea total"><span>Total</span><span>${dinero(r.total)}</span></div>`;
+}
+function actualizarTotal() {
+  const r = calcularResumen(0);
+  const poner = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+  poner("resSubtotal", r.subtotal.toFixed(2));
+  poner("resDescuento", r.descuento.toFixed(2));
+  poner("resItbms", r.itbms.toFixed(2));
+  poner("totalCarrito", r.total.toFixed(2));
+  const fila = document.getElementById("filaDescuento");
+  if (fila) {
+    fila.hidden = !r.descuento;
+    poner("textoDescuento", r.cupon ? `Descuento ${r.cupon.porcentaje}% (compra anterior)` : "");
+  }
+  const aviso = document.getElementById("avisoPromo");
+  if (aviso) aviso.textContent = r.subtotal > UMBRAL_DESCUENTO
+    ? `🎁 Su compra supera ${dinero(UMBRAL_DESCUENTO)}: ganará ${DESCUENTO_PORCENTAJE}% de descuento en su siguiente compra, válido por ${MESES_CUPON} meses.`
+    : r.subtotal > 0 ? `Compre más de ${dinero(UMBRAL_DESCUENTO)} y gane ${DESCUENTO_PORCENTAJE}% de descuento en su siguiente compra (válido ${MESES_CUPON} meses).` : "";
+}
+function mostrarCarrito() {
+  const contenedor = document.getElementById("carritoContenido");
+  if (!contenedor) return;
+  const carrito = obtenerCarrito();
+  contenedor.innerHTML = "";
+  if (carrito.length === 0) {
+    contenedor.innerHTML = `<div class="vacio"><h2>Tu carrito está vacío</h2><br><a href="productos.html" class="boton">Ver productos</a></div>`;
+    actualizarTotal();
+    return;
+  }
+  carrito.forEach(p => {
+    const el = document.createElement("div");
+    el.className = "item-carrito";
+    el.innerHTML = `
+      <span class="icono">${visual(p)}</span>
+      <div>
+        <h3>${escapar(p.nombre)}</h3>
+        <p>Precio: ${dinero(p.precio)}</p>
+        <p>Subtotal: <strong>${dinero(p.precio * p.cantidad)}</strong></p>
+      </div>
+      <div class="cantidad">
+        <button onclick="cambiarCantidad(${p.id}, -1)" aria-label="Disminuir">-</button>
+        <strong>${p.cantidad}</strong>
+        <button onclick="cambiarCantidad(${p.id}, 1)" aria-label="Aumentar">+</button>
+      </div>
+      <button class="boton-danger" onclick="eliminarProducto(${p.id})">Eliminar</button>`;
+    contenedor.appendChild(el);
+  });
+  actualizarTotal();
+}
+
+// ==========================================
+// CATÁLOGO: tarjetas, buscador y filtros
+// ==========================================
+function tarjetaProducto(p) {
+  const etiqueta = p.precioAnterior ? '<span class="etiqueta">Oferta</span>' : "";
+  const anterior = p.precioAnterior ? `<del>${dinero(p.precioAnterior)}</del>` : "";
+  return `
+    <div class="producto${stockDe(p.id) <= 0 ? " agotado" : ""}" data-id="${p.id}">
+      <div class="imagen-producto" tabindex="0" role="button" title="Ver vista previa" aria-label="Ver vista previa de ${escapar(p.nombre)}">${visual(p)}${etiqueta}</div>
+      <span class="cat">${nombreCategoria(p.categoria)}</span>
+      <h3>${escapar(p.nombre)}</h3>
+      <p>${escapar(p.descripcion)}</p>
+      ${estadoStock(p.id)}
+      <strong class="precio">${dinero(p.precio)} ${anterior}</strong>
+      ${stockDe(p.id) <= 0 ? "<button disabled>Agotado</button>" : `<button onclick="agregarCarrito(${p.id})">Agregar al carrito</button>`}
+    </div>`;
+}
+function pintar(lista, idContenedor) {
+  const c = document.getElementById(idContenedor);
+  if (c) c.innerHTML = lista.map(tarjetaProducto).join("");
+}
+
+let categoriaActual = "todos";
+function aplicarFiltros() {
+  const buscador = document.getElementById("buscador");
+  const texto = buscador ? buscador.value.toLowerCase().trim() : "";
+  const lista = productos.filter(p =>
+    (categoriaActual === "todos" || (categoriaActual === "ofertas" ? !!p.precioAnterior : p.categoria === categoriaActual)) &&
+    (p.nombre.toLowerCase().includes(texto) || p.descripcion.toLowerCase().includes(texto))
+  );
+  pintar(lista, "listaProductos");
+  const vacio = document.getElementById("sinResultados");
+  if (vacio) vacio.hidden = lista.length > 0;
+}
+function iniciarCatalogo() {
+  if (!document.getElementById("listaProductos")) return;
+  const params = new URLSearchParams(location.search);
+  const cat = params.get("cat");
+  if (cat) categoriaActual = cat;
+  const q = params.get("q");
+  if (q) document.getElementById("buscador").value = q;
+
+  document.getElementById("buscador").addEventListener("input", aplicarFiltros);
+  document.querySelectorAll("#filtros button").forEach(btn => {
+    btn.classList.toggle("activo", btn.dataset.cat === categoriaActual);
+    btn.addEventListener("click", () => {
+      categoriaActual = btn.dataset.cat;
+      document.querySelectorAll("#filtros button").forEach(b => b.classList.toggle("activo", b === btn));
+      aplicarFiltros();
+    });
+  });
+  aplicarFiltros();
+}
+
+// ==========================================
+// PÁGINA DE INICIO
+// ==========================================
+function iniciarInicio() {
+  pintar(productos.filter(p => p.precioAnterior), "ofertas");
+  pintar([productos[0], productos[6], productos[12], productos[16]], "destacados");
+  const form = document.getElementById("busquedaInicio");
+  if (form) form.addEventListener("submit", e => {
+    e.preventDefault();
+    const q = document.getElementById("textoInicio").value.trim();
+    location.href = "productos.html" + (q ? "?q=" + encodeURIComponent(q) : "");
+  });
+}
+
+// ==========================================
+// FORMULARIO DE COMPRA
+// ==========================================
+function costoEntrega() {
+  const sel = document.getElementById("entrega");
+  if (!sel || sel.selectedIndex < 1) return 0;
+  return Number(sel.options[sel.selectedIndex].dataset.costo) || 0;
+}
+function mostrarResumenPedido() {
+  const cont = document.getElementById("resumenPedido");
+  if (!cont) return;
+  const carrito = obtenerCarrito();
+  if (carrito.length === 0) {
+    cont.innerHTML = `<p>No hay productos en el carrito.</p><br><a href="productos.html" class="boton">Ver productos</a>`;
+    return;
+  }
+  const lineas = carrito.map(p => `<div class="linea"><span>${p.cantidad} x ${escapar(p.nombre)}</span><span>${dinero(p.precio * p.cantidad)}</span></div>`).join("");
+  cont.innerHTML = lineas + filasResumen(calcularResumen(costoEntrega()), true);
+}
+function validarFormulario(d) {
+  const errores = [];
+  if (d.nombre.length < 3) errores.push("Ingrese su nombre completo (mínimo 3 caracteres).");
+  if (!/^[0-9A-Za-z-]{5,15}$/.test(d.cedula)) errores.push("La cédula debe tener entre 5 y 15 caracteres (ej: 8-123-4567).");
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.correo)) errores.push("Ingrese un correo electrónico válido.");
+  if (!/^[0-9\s+-]{7,15}$/.test(d.telefono)) errores.push("Ingrese un teléfono válido (solo números, 7 a 15 dígitos).");
+  if (d.direccion.length < 5) errores.push("Ingrese la dirección de entrega.");
+  if (!d.entrega) errores.push("Seleccione un método de entrega.");
+  if (!d.metodo) errores.push("Seleccione un método de pago.");
+  return errores;
+}
+function iniciarFormulario() {
+  const form = document.getElementById("formularioCompra");
+  if (!form) return;
+  mostrarResumenPedido();
+  document.getElementById("entrega").addEventListener("change", mostrarResumenPedido);
+
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    const carrito = obtenerCarrito();
+    if (carrito.length === 0) { alert("No puede comprar porque el carrito está vacío."); return; }
+    const v = id => document.getElementById(id).value.trim();
+    const datos = { nombre: v("nombre"), cedula: v("cedula"), correo: v("correo"), telefono: v("telefono"),
+                    direccion: v("direccion"), entrega: v("entrega"), metodo: v("metodo") };
+    const errores = validarFormulario(datos);
+    const cajaErrores = document.getElementById("errores");
+    cajaErrores.innerHTML = errores.map(t => `<p>• ${t}</p>`).join("");
+    if (errores.length) return;
+
+    const faltantes = carrito.filter(p => p.cantidad > stockDe(p.id));
+    if (faltantes.length) {
+      cajaErrores.innerHTML = faltantes.map(p => `<p>• ${escapar(p.nombre)}: ${stockDe(p.id) <= 0 ? "ya está agotado" : "solo quedan " + stockDe(p.id) + " unidades"}. Ajuste su carrito.</p>`).join("");
+      return;
+    }
+    descontarInventario(carrito);
+
+    const resumen = calcularResumen(costoEntrega());
+    const pedido = "MT-" + Date.now().toString().slice(-6);
+    if (resumen.cupon) localStorage.removeItem("cupon");   // el descuento se usa una sola vez
+    let promo = "";
+    if (resumen.subtotal > UMBRAL_DESCUENTO) {
+      const vence = new Date();
+      vence.setMonth(vence.getMonth() + MESES_CUPON);
+      localStorage.setItem("cupon", JSON.stringify({ codigo: "DESC-" + pedido.slice(3), porcentaje: DESCUENTO_PORCENTAJE, vence: vence.toISOString() }));
+      promo = `<p>🎁 Por superar ${dinero(UMBRAL_DESCUENTO)} ganó <strong>${DESCUENTO_PORCENTAJE}% de descuento</strong> en su próxima compra, válido hasta el <strong>${vence.toLocaleDateString("es-PA", { day: "numeric", month: "long", year: "numeric" })}</strong> (${MESES_CUPON} meses).</p>`;
+    }
+    const pago = datos.metodo === "Pago contra entrega"
+      ? "Su pedido quedó registrado y el pago se cobrará contra entrega."
+      : "Su pago fue efectivo y fue aprobado correctamente.";
+    document.getElementById("mensajeCompra").innerHTML = `
+      <div class="confirmacion">
+        <h2>✅ Compra confirmada</h2>
+        <p>Gracias, <strong>${escapar(datos.nombre)}</strong>. Su pedido <strong>${pedido}</strong> fue registrado.</p>
+        <p>💳 ${pago}</p>
+        <p>📧 La factura fue enviada a <strong>${escapar(datos.correo)}</strong>.</p>
+        <p>Entrega: ${escapar(datos.entrega)} | Pago: ${escapar(datos.metodo)}</p>
+        <div class="factura">${filasResumen(resumen, true)}</div>
+        ${promo}
+        <br><a href="index.html" class="boton">Volver al inicio</a>
+      </div>`;
+    localStorage.removeItem("carrito");
+    actualizarContador();
+    form.reset();
+    mostrarResumenPedido();
+    document.getElementById("mensajeCompra").scrollIntoView({ behavior: "smooth" });
+  });
+}
+
+// ==========================================
+// INICIO
+// ==========================================
+document.addEventListener("DOMContentLoaded", () => {
+  actualizarContador();
+  iniciarCategorias();
+  iniciarInicio();
+  iniciarCatalogo();
+  mostrarCarrito();
+  iniciarFormulario();
+  iniciarAdmin();
+  iniciarCarrusel();
+  iniciarAcceso();
+  iniciarVistaPrevia();
+  iniciarNavidad();
+  iniciarUbicacion();
+  iniciarWhatsapp();
+  iniciarAsistentes();
+  iniciarFranja();
+  iniciarMarcas();
+});
+
+
+// ==========================================
+// ADMINISTRADOR: agregar productos desde la página
+// ==========================================
+function rutaImagen(n) {
+  n = n.trim();
+  if (!n) return "";
+  if (/^(data:|https?:|imagenes\/)/.test(n)) return n;
+  return "imagenes/" + n;
+}
+function eliminarExtra(id) {
+  if (!confirm("¿Eliminar este producto?")) return;
+  localStorage.setItem("productosExtra", JSON.stringify(obtenerExtras().filter(p => p.id !== id)));
+  fijarStock(id, null);
+  productos = cargarProductos();
+  listarExtras();
+}
+function listarExtras() {
+  listarInventario();
+  const cont = document.getElementById("listaExtras");
+  if (!cont) return;
+  const extras = obtenerExtras();
+  cont.innerHTML = extras.length === 0 ? "<p>Aún no has agregado productos.</p>" :
+    extras.map(p => `<div class="linea"><span>${p.imagen ? "🖼️" : p.icono} ${escapar(p.nombre)} (${nombreCategoria(p.categoria)}) - ${dinero(p.precio)}</span>
+      <button class="boton-danger" onclick="eliminarExtra(${p.id})">Eliminar</button></div>`).join("");
+  const codigo = document.getElementById("codigoExtras");
+  if (codigo) codigo.value = extras.map(p => "  " + JSON.stringify({ ...p, stock: stockDe(p.id) }) + ",").join("\n");
+}
+function iniciarAdmin() {
+  const form = document.getElementById("formProducto");
+  if (!form) return;
+  if (sessionStorage.getItem("adminOk") !== "1") { location.href = "index.html?login=1"; return; }
+  let imagenSubida = "";
+  const archivo = document.getElementById("archivoImg");
+  const nombreImg = document.getElementById("nombreImg");
+  const prev = document.getElementById("vistaPrevia");
+  const previa = src => { prev.innerHTML = src ? `<img src="${src}" alt="Vista previa">` : "Sin imagen"; };
+
+  nombreImg.addEventListener("input", () => { imagenSubida = ""; previa(rutaImagen(nombreImg.value)); });
+  archivo.addEventListener("change", () => {
+    const f = archivo.files[0];
+    if (!f) return;
+    const lector = new FileReader();
+    lector.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const m = Math.min(1, 400 / Math.max(img.width, img.height));
+        const c = document.createElement("canvas");
+        c.width = Math.round(img.width * m);
+        c.height = Math.round(img.height * m);
+        c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+        imagenSubida = c.toDataURL("image/jpeg", 0.8);
+        nombreImg.value = "";
+        previa(imagenSubida);
+      };
+      img.src = lector.result;
+    };
+    lector.readAsDataURL(f);
+  });
+
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    const v = id => document.getElementById(id).value.trim();
+    const precio = parseFloat(v("pPrecio"));
+    const anterior = parseFloat(v("pAnterior"));
+    const stock = parseInt(v("pStock"), 10);
+    const errores = [];
+    if (v("pNombre").length < 3) errores.push("Escriba el nombre del producto.");
+    if (v("pDescripcion").length < 5) errores.push("Escriba una descripción.");
+    if (!(precio > 0)) errores.push("El precio debe ser mayor que 0.");
+    if (!(stock >= 0)) errores.push("Escriba la cantidad en inventario (0 o más).");
+    if (!v("pCategoria")) errores.push("Seleccione una categoría.");
+    document.getElementById("erroresProducto").innerHTML = errores.map(t => `<p>• ${t}</p>`).join("");
+    if (errores.length) return;
+
+    const nuevo = { id: Date.now(), nombre: v("pNombre"), descripcion: v("pDescripcion"), categoria: v("pCategoria"),
+                    precio: precio, icono: v("pIcono") || "📦", imagen: imagenSubida || rutaImagen(nombreImg.value) };
+    if (anterior > precio) nuevo.precioAnterior = anterior;
+    try {
+      localStorage.setItem("productosExtra", JSON.stringify(obtenerExtras().concat(nuevo)));
+      fijarStock(nuevo.id, stock);
+    } catch (err) {
+      alert("No hay espacio para guardar. Use imágenes de la carpeta imagenes/ en lugar de subirlas.");
+      return;
+    }
+    productos = cargarProductos();
+    form.reset(); imagenSubida = ""; previa("");
+    mostrarAviso("Producto agregado: " + nuevo.nombre);
+    listarExtras();
+  });
+  previa("");
+  listarExtras();
+}
+
+
+// ==========================================
+// CARRUSEL DE IMÁGENES
+// ==========================================
+// Diapositivas del carrusel: productos en oferta con su foto real (baterías primero)
+function armarSlidesOfertas(c) {
+  const pista = c.querySelector(".slides");
+  const orden = ["baterias", "aceites", "reguladores", "balineras"];
+  const ofertas = productos.filter(p => p.precioAnterior && p.imagen && stockDe(p.id) > 0);
+  if (!ofertas.length) return;                       // sin ofertas: se queda el banner de respaldo
+  const grupos = orden.map(cat => ofertas.filter(p => p.categoria === cat));
+  grupos.push(ofertas.filter(p => !orden.includes(p.categoria)));
+  const lista = [];
+  for (let r = 0; lista.length < ofertas.length; r++) grupos.forEach(g => { if (g[r]) lista.push(g[r]); });
+  pista.innerHTML = lista.slice(0, 8).map(p => {
+    const desc = Math.round((1 - p.precio / p.precioAnterior) * 100);
+    return `
+    <a class="slide promo" href="productos.html?q=${encodeURIComponent(p.nombre)}">
+      <div class="promo-texto">
+        <span class="promo-badge">🔥 Oferta${desc > 0 ? " · -" + desc + "%" : ""}</span>
+        <h2>${escapar(p.nombre)}</h2>
+        <p class="promo-precio"><b>${dinero(p.precio)}</b> <del>${dinero(p.precioAnterior)}</del></p>
+        <span class="boton">Ver oferta</span>
+      </div>
+      <div class="promo-img"><img src="${p.imagen}" alt="${escapar(p.nombre)}"></div>
+    </a>`;
+  }).join("");
+}
+
+function iniciarCarrusel() {
+  const c = document.getElementById("carrusel");
+  if (!c) return;
+  armarSlidesOfertas(c);
+  const pista = c.querySelector(".slides");
+  const puntos = c.querySelector(".puntos");
+  const n = pista.children.length;
+  let i = 0, timer;
+  function ir(k) {
+    i = (k + n) % n;
+    pista.style.transform = `translateX(-${i * 100}%)`;
+    [...puntos.children].forEach((b, j) => b.classList.toggle("activo", j === i));
+  }
+  const detener = () => clearInterval(timer);
+  const iniciar = () => { detener(); timer = setInterval(() => ir(i + 1), 5000); };
+  for (let k = 0; k < n; k++) {
+    const b = document.createElement("button");
+    b.setAttribute("aria-label", "Ir a la imagen " + (k + 1));
+    b.addEventListener("click", () => { ir(k); iniciar(); });
+    puntos.appendChild(b);
+  }
+  c.querySelector(".ant").addEventListener("click", () => { ir(i - 1); iniciar(); });
+  c.querySelector(".sig").addEventListener("click", () => { ir(i + 1); iniciar(); });
+  c.addEventListener("mouseenter", detener);
+  c.addEventListener("mouseleave", iniciar);
+  let x0 = 0;
+  c.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, { passive: true });
+  c.addEventListener("touchend", e => {
+    const d = e.changedTouches[0].clientX - x0;
+    if (Math.abs(d) > 50) { ir(d < 0 ? i + 1 : i - 1); iniciar(); }
+  });
+  ir(0);
+  iniciar();
+}
+
+// ==========================================
+// ACCESO DE ADMINISTRADOR (clave sencilla, solo para práctica)
+// ==========================================
+const ADMIN_USUARIO = "admin";
+const ADMIN_CLAVE = "pty507";
+
+function iniciarAcceso() {
+  const barra = document.querySelector(".topbar");
+  if (!barra) return;
+  const abierta = sessionStorage.getItem("adminOk") === "1";
+
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "btn-admin";
+  btn.textContent = abierta ? "⚙️ Administrar" : "🔒 Admin";
+  barra.appendChild(btn);
+
+  if (abierta) {
+    const salir = document.createElement("button");
+    salir.type = "button";
+    salir.className = "btn-admin";
+    salir.textContent = "Salir";
+    salir.addEventListener("click", () => { sessionStorage.removeItem("adminOk"); location.href = "index.html"; });
+    barra.appendChild(salir);
+    btn.addEventListener("click", () => { location.href = "admin.html"; });
+    return;
+  }
+
+  const fondo = document.createElement("div");
+  fondo.className = "modal-fondo";
+  fondo.hidden = true;
+  fondo.innerHTML = `
+    <form id="formAcceso" class="modal" novalidate>
+      <h2>Acceso de administrador</h2>
+      <label for="accUsuario">Usuario</label>
+      <input type="text" id="accUsuario" autocomplete="username">
+      <label for="accClave">Clave</label>
+      <input type="password" id="accClave" autocomplete="current-password">
+      <div id="accError" class="errores" role="alert"></div>
+      <button type="submit" class="boton">Entrar</button>
+      <button type="button" class="boton-danger" id="accCerrar">Cancelar</button>
+    </form>`;
+  document.body.appendChild(fondo);
+
+  const abrir = () => { fondo.hidden = false; document.getElementById("accUsuario").focus(); };
+  const cerrar = () => { fondo.hidden = true; };
+  btn.addEventListener("click", abrir);
+  document.getElementById("accCerrar").addEventListener("click", cerrar);
+  fondo.addEventListener("click", e => { if (e.target === fondo) cerrar(); });
+  document.getElementById("formAcceso").addEventListener("submit", e => {
+    e.preventDefault();
+    const u = document.getElementById("accUsuario").value.trim();
+    const c = document.getElementById("accClave").value;
+    if (u === ADMIN_USUARIO && c === ADMIN_CLAVE) {
+      sessionStorage.setItem("adminOk", "1");
+      location.href = "admin.html";
+    } else {
+      document.getElementById("accError").textContent = "Usuario o clave incorrectos.";
+    }
+  });
+  if (new URLSearchParams(location.search).get("login") === "1") abrir();
+}
+
+function borrarProducto(id) {
+  const p = productos.find(x => x.id === id);
+  if (!p || !confirm('¿Eliminar "' + p.nombre + '" de la tienda?')) return;
+  if (obtenerExtras().some(x => x.id === id)) {
+    localStorage.setItem("productosExtra", JSON.stringify(obtenerExtras().filter(x => x.id !== id)));
+  } else {
+    localStorage.setItem("productosEliminados", JSON.stringify(obtenerEliminados().concat(id)));
+  }
+  fijarStock(id, null);
+  guardarCarrito(obtenerCarrito().filter(x => x.id !== id));
+  productos = cargarProductos();
+  listarExtras();
+}
+function restaurarEliminados() {
+  localStorage.removeItem("productosEliminados");
+  productos = cargarProductos();
+  listarExtras();
+}
+// Inventario agrupado por categoría
+function listarInventario() {
+  const cont = document.getElementById("tablaInventario");
+  if (!cont) return;
+  const grupos = categorias.map(c => ({ titulo: `${c.icono} ${c.nombre}`, lista: productos.filter(p => p.categoria === c.clave) }));
+  const otros = productos.filter(p => !categorias.some(c => c.clave === p.categoria));
+  if (otros.length) grupos.push({ titulo: "📦 Otros", lista: otros });
+
+  const fila = p => {
+    const s = stockDe(p.id);
+    const estado = s <= 0 ? "Agotado" : s <= 3 ? "Pocas unidades" : "Disponible";
+    return `<div class="linea">
+      <span>${p.imagen ? "🖼️" : p.icono} ${escapar(p.nombre)} <small>(${estado})</small></span>
+      <span class="inv-controles">
+        <input type="number" min="0" step="1" class="inv-input" value="${s}" aria-label="Cantidad de ${escapar(p.nombre)}"
+               onchange="fijarStock(${p.id}, this.value); listarInventario();">
+        <button class="boton-danger" onclick="fijarStock(${p.id}, 0); listarInventario();">Agotar</button>
+        <button class="boton-danger btn-borrar" onclick="borrarProducto(${p.id})">🗑 Eliminar</button>
+      </span></div>`;
+  };
+  cont.innerHTML = grupos.map(g => `<div class="grupo-inv">
+      <h3>${g.titulo} <small>(${g.lista.length})</small></h3>
+      ${g.lista.length ? g.lista.map(fila).join("") : '<p class="sin-prod">Sin productos en esta categoría.</p>'}
+    </div>`).join("") +
+    (obtenerEliminados().length ? '<button class="boton" onclick="restaurarEliminados()">↩ Restaurar productos originales eliminados</button>' : "");
+}
+
+// ==========================================
+// CATEGORÍAS: se dibujan en el menú, inicio, filtros y administrador
+// ==========================================
+// "Ofertas" aparece en el menú, los filtros y la barra, junto a las categorías
+const categoriaOfertas = { clave: "ofertas", nombre: "Ofertas", icono: "🔥", desc: "Precios rebajados." };
+const menuCategorias = [categoriaOfertas, ...categorias];
+function productosDe(clave) {
+  return clave === "ofertas" ? productos.filter(p => p.precioAnterior) : productos.filter(p => p.categoria === clave);
+}
+function iniciarCategorias() {
+  document.querySelectorAll(".lista-cat").forEach(el => {
+    el.innerHTML = menuCategorias.map(c => `<a href="productos.html?cat=${c.clave}">${c.icono} ${c.nombre}</a>`).join("");
+  });
+  const menu = document.getElementById("listaMenu");
+  if (menu) menu.innerHTML = menuCategorias.map(c => {
+    const prods = productosDe(c.clave);
+    const items = prods.length
+      ? prods.map(p => `<a href="productos.html?cat=${c.clave}&q=${encodeURIComponent(p.nombre)}">${escapar(p.nombre)}</a>`).join("")
+      : '<span class="sin">Sin productos por ahora</span>';
+    return `<li${c.clave === "ofertas" ? ' class="li-oferta"' : ""}><a href="productos.html?cat=${c.clave}"><span>${c.icono} ${c.nombre}</span><b>›</b></a>
+      <div class="sub"><h4>${c.nombre}</h4>${items}<a class="ver-todo" href="productos.html?cat=${c.clave}">Ver todo →</a></div></li>`;
+  }).join("");
+  const grid = document.getElementById("gridCategorias");
+  if (grid) grid.innerHTML = categorias.map(c =>
+    `<a class="categoria" href="productos.html?cat=${c.clave}"><span>${c.icono}</span><h3>${c.nombre}</h3><p>${c.desc}</p></a>`).join("");
+  const filtros = document.getElementById("filtros");
+  if (filtros) filtros.innerHTML = '<button data-cat="todos" class="activo">Todos</button>' +
+    menuCategorias.map(c => `<button data-cat="${c.clave}">${c.nombre}</button>`).join("");
+  const sel = document.getElementById("pCategoria");
+  if (sel) sel.innerHTML = '<option value="">Seleccione una categoría</option>' +
+    categorias.map(c => `<option value="${c.clave}">${c.nombre}</option>`).join("");
+}
+
+// ==========================================
+// VISTA PREVIA DEL PRODUCTO (al tocar la imagen)
+// ==========================================
+function cerrarVistaPrevia() {
+  const m = document.getElementById("modalProducto");
+  if (m) m.remove();
+}
+// Ficha técnica (tabla) para productos que la traen, como las baterías
+const NOTA_BATERIAS = "CA: amperios de arranque · CCA: amperios de arranque en frío · RC: capacidad de reserva (minutos).";
+function fichaHTML(p) {
+  if (!p.ficha) return "";
+  return '<table class="ficha">' + p.ficha.map(([k, v]) => `<tr><th>${escapar(k)}</th><td>${escapar(v)}</td></tr>`).join("") + "</table>" +
+    (p.categoria === "baterias" ? `<small class="ficha-nota">${NOTA_BATERIAS}</small>` : "");
+}
+function abrirVistaPrevia(id) {
+  const p = productos.find(x => x.id === id);
+  if (!p) return;
+  cerrarVistaPrevia();
+  const agotado = stockDe(id) <= 0;
+  const anterior = p.precioAnterior ? `<del>${dinero(p.precioAnterior)}</del>` : "";
+  const fondo = document.createElement("div");
+  fondo.className = "modal-fondo";
+  fondo.id = "modalProducto";
+  fondo.innerHTML = `
+    <div class="vista" role="dialog" aria-modal="true" aria-labelledby="vpNombre">
+      <button type="button" class="vp-cerrar" aria-label="Cerrar">✕</button>
+      <div class="vp-imagen">${visual(p)}${p.precioAnterior ? '<span class="etiqueta">Oferta</span>' : ""}</div>
+      <div class="vp-info">
+        <span class="cat">${nombreCategoria(p.categoria)}</span>
+        <h2 id="vpNombre">${escapar(p.nombre)}</h2>
+        <p>${escapar(p.descripcion)}</p>
+        ${fichaHTML(p)}
+        ${estadoStock(id)}
+        <strong class="precio">${dinero(p.precio)} ${anterior}</strong>
+        <small class="vp-itbms">Más ITBMS (7%) al pagar</small>
+        ${agotado ? '<button type="button" class="boton" disabled>Agotado</button>' : '<button type="button" class="boton vp-agregar">🛒 Agregar al carrito</button>'}
+      </div>
+    </div>`;
+  document.body.appendChild(fondo);
+  fondo.addEventListener("click", e => { if (e.target === fondo) cerrarVistaPrevia(); });
+  const cerrar = fondo.querySelector(".vp-cerrar");
+  cerrar.addEventListener("click", cerrarVistaPrevia);
+  const btn = fondo.querySelector(".vp-agregar");
+  if (btn) btn.addEventListener("click", () => { cerrarVistaPrevia(); agregarCarrito(id); });
+  cerrar.focus();
+}
+function iniciarVistaPrevia() {
+  document.addEventListener("click", e => {
+    const img = e.target.closest(".imagen-producto");
+    const card = img && img.closest(".producto");
+    if (card && card.dataset.id) abrirVistaPrevia(Number(card.dataset.id));
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") cerrarVistaPrevia();
+    const el = e.target;
+    if ((e.key === "Enter" || e.key === " ") && el.classList && el.classList.contains("imagen-producto")) {
+      e.preventDefault();
+      el.click();
+    }
+  });
+}
+
+// ==========================================
+// DECORACIÓN NAVIDEÑA (suave y pequeña)
+// ==========================================
+const NAVIDAD = true;   // cambia a false para quitar la decoración
+function iniciarNavidad() {
+  if (!NAVIDAD || document.querySelector(".navidad")) return;
+  document.body.classList.add("navidad-on");   // activa también la nieve acumulada en las esquinas
+  // [tipo, posición %, tamaño px, duración s, desfase s, balanceo px]
+  const items = [];   // solo copos de nieve (se agregan abajo)
+  // Copos de nieve: pequeños y lentos
+  for (let i = 0; i < 22; i++) {
+    items.push(["copo", (i * 47 + 11) % 100, 9 + (i * 7) % 9, 24 + (i * 5) % 20, -((i * 13) % 40), 8 + (i * 3) % 14]);
+  }
+  const capa = document.createElement("div");
+  capa.className = "navidad";
+  capa.setAttribute("aria-hidden", "true");
+  capa.innerHTML = items.map(([t, x, s, d, r, w]) =>
+    `<span class="nv-item nv-${t}" style="--x:${x}%;--s:${s}px;--d:${d}s;--r:${r}s;--w:${w}px"></span>`).join("");
+  document.body.appendChild(capa);
+}
+
+// ==========================================
+// UBICACIÓN (mapa en la página de contacto)
+// Pega aquí las coordenadas de Google Maps y la dirección.
+// ==========================================
+const UBICACION = {
+  coordenadas: "8.759190224472931, -79.87720163877336",
+  direccion: "Capira, frente al Cesarín, a un lado de Qué Locura"
+};
+function iniciarUbicacion() {
+  const mapa = document.getElementById("mapaUbicacion");
+  if (!mapa) return;
+  if (UBICACION.direccion) document.getElementById("ubiDireccion").textContent = UBICACION.direccion;
+  const [lat, lng] = UBICACION.coordenadas.split(",").map(x => parseFloat(x));
+  if (isNaN(lat) || isNaN(lng)) return;
+  const enlace = `https://www.google.com/maps?q=${lat},${lng}`;
+  mapa.innerHTML = `<iframe title="Mapa de ubicación" src="${enlace}&z=16&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+    <a class="abrir-maps" href="${enlace}" target="_blank" rel="noopener">↗ Abrir en Maps</a>`;
+  const como = document.getElementById("ubiIndicaciones");
+  como.href = `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`;
+  como.hidden = false;
+}
+
+// ==========================================
+// WHATSAPP: empresa + asistentes (cambia aquí los números)
+// Formato del número: 507 + 8 dígitos, sin espacios ni guiones.
+// ==========================================
+const WHATSAPP_EMPRESA = { nombre: "Autorepuesto MC Tito", numero: "50763705353", rol: "Atención general", correo: "ventas@mctito.com", avatar: "empresa" };
+const ASISTENTES = [   // NÚMEROS Y CORREOS FICTICIOS por ahora
+  { nombre: "Armando", numero: "50760000001", rol: "Ventas", correo: "armando@mctito.com", avatar: "trigueno" },
+  { nombre: "Eloy",    numero: "50760000002", rol: "Ventas", correo: "eloy@mctito.com",    avatar: "afro" },
+  { nombre: "Daniel",  numero: "50760000003", rol: "Ventas", correo: "daniel@mctito.com",  avatar: "ondulado" }
+];
+const contactosWhatsapp = () => [WHATSAPP_EMPRESA, ...ASISTENTES];
+const formatearNumero = n => "+507 " + n.slice(3, 7) + "-" + n.slice(7);
+function enlaceWhatsapp(c) {
+  const saludo = c.avatar === "empresa" ? "Hola" : "Hola " + c.nombre;
+  return "https://wa.me/" + c.numero + "?text=" + encodeURIComponent(saludo + ", los contacto desde la página de Autorepuesto MC Tito.");
+}
+
+// Avatares dibujados en SVG: trigueño, afro (piel clara) y cabello largo ondulado (mestizo)
+function avatarSVG(tipo) {
+  const A = {
+    trigueno: { bg: "#e4ebd3", piel: "#c68e5b", pelo: "#2b1d14", camisa: "#5f7040" },
+    afro:     { bg: "#fde7c2", piel: "#f2c9a5", pelo: "#231a16", camisa: "#3a4528" },
+    ondulado: { bg: "#dbe8f5", piel: "#d9a37a", pelo: "#3b2416", camisa: "#ff9f1c" }
+  }[tipo];
+  const camisa = `<path d="M10 100c0-22 17-30 40-30s40 8 40 30z" fill="${A.camisa}"/>`;
+  const cara = `<rect x="43" y="58" width="14" height="16" rx="5" fill="${A.piel}"/>
+    <ellipse cx="50" cy="42" rx="18" ry="21" fill="${A.piel}"/>
+    <circle cx="32.5" cy="44" r="3.4" fill="${A.piel}"/><circle cx="67.5" cy="44" r="3.4" fill="${A.piel}"/>
+    <circle cx="43" cy="44" r="1.9" fill="#222"/><circle cx="57" cy="44" r="1.9" fill="#222"/>
+    <path d="M43 52q7 6 14 0" stroke="#7a3b2e" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+  let atras = "", frente = "";
+  if (tipo === "trigueno") {
+    frente = `<path d="M31 41c-1-17 9-25 19-25s20 8 19 25c-3-8-8-12-14-13-6 1-17 2-24 13z" fill="${A.pelo}"/>`;
+  } else if (tipo === "afro") {
+    atras = `<g fill="${A.pelo}"><circle cx="50" cy="32" r="26"/><circle cx="26" cy="38" r="10"/><circle cx="74" cy="38" r="10"/><circle cx="34" cy="14" r="11"/><circle cx="66" cy="14" r="11"/><circle cx="50" cy="9" r="11"/></g>`;
+    frente = `<path d="M33 37c4-9 10-13 17-13s13 4 17 13c-6-4-11-5-17-5s-11 1-17 5z" fill="${A.pelo}"/>`;
+  } else {
+    atras = `<path d="M22 46C20 22 32 11 50 11s30 11 28 35c-1 14 4 26 8 38q-4 6-9 0t-9 0t-9 0t-9 0t-9 0t-9 0t-9 0t-9 0c4-12 9-24 8-38z" fill="${A.pelo}"/>`;
+    frente = `<path d="M32 41c1-15 9-23 18-23s17 8 18 23c-4-8-9-12-18-12s-14 4-18 12z" fill="${A.pelo}"/>`;
+  }
+  return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="100" height="100" fill="${A.bg}"/>${camisa}${atras}${cara}${frente}</svg>`;
+}
+function avatarHTML(c) {
+  return c.avatar === "empresa"
+    ? '<span class="avatar avatar-logo"><img src="imagenes/logo.png" alt=""></span>'
+    : `<span class="avatar">${avatarSVG(c.avatar)}</span>`;
+}
+
+// Botón flotante con la lista de contactos
+function iniciarWhatsapp() {
+  const viejo = document.querySelector("a.whatsapp");
+  if (viejo) viejo.remove();
+  if (document.querySelector("button.whatsapp")) return;
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "whatsapp";
+  btn.setAttribute("aria-label", "Chatear por WhatsApp");
+  btn.setAttribute("aria-expanded", "false");
+  btn.textContent = "💬";
+  const panel = document.createElement("div");
+  panel.className = "wa-panel";
+  panel.hidden = true;
+  panel.innerHTML = `<div class="wa-cab"><div><strong>WhatsApp</strong><small>¿Con quién quieres escribir?</small></div>
+    <button type="button" class="wa-x" aria-label="Cerrar">✕</button></div>` +
+    contactosWhatsapp().map(c => `<a class="wa-item" href="${enlaceWhatsapp(c)}" target="_blank" rel="noopener">${avatarHTML(c)}
+      <span class="wa-datos"><b>${c.nombre}</b><small>${c.rol} · ${formatearNumero(c.numero)}</small></span><i>›</i></a>`).join("");
+  document.body.append(panel, btn);
+  const alternar = abrir => { panel.hidden = !abrir; btn.setAttribute("aria-expanded", String(abrir)); };
+  btn.addEventListener("click", () => alternar(panel.hidden));
+  panel.querySelector(".wa-x").addEventListener("click", () => alternar(false));
+  document.addEventListener("keydown", e => { if (e.key === "Escape") alternar(false); });
+}
+
+// Tarjetas de asistentes en la página Nosotros
+function iniciarAsistentes() {
+  const cont = document.getElementById("asistentesNosotros");
+  if (!cont) return;
+  cont.innerHTML = contactosWhatsapp().map(c => {
+    const tel = c.numero.slice(3, 7) + "-" + c.numero.slice(7);
+    return `<article class="equipo-card">
+      <div class="equipo-cab">${avatarHTML(c)}<div><h3>${c.nombre}</h3><span class="equipo-badge">${c.rol}</span></div></div>
+      <p class="equipo-dato"><i>📞</i>${tel}</p>
+      <p class="equipo-dato"><i>✉️</i>${c.correo}</p>
+      <div class="equipo-botones">
+        <a class="eb-llamar" href="tel:+${c.numero}">Llamar</a>
+        <a class="eb-wa" href="${enlaceWhatsapp(c)}" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="eb-correo" href="mailto:${c.correo}">Correo</a>
+      </div>
+    </article>`;
+  }).join("");
+}
+
+// ==========================================
+// FILA DE ICONOS (servicios y productos) – cada uno enlaza a su categoría
+// ==========================================
+const FRANJA = [
+  { icono: "🛢️", titulo: "Cambio de aceite",   sub: "Aceites de motor",             enlace: "productos.html?cat=aceites" },
+  { icono: "📐", titulo: "Alineamiento",       sub: "Servicio en nuestro taller",   enlace: "nosotros.html#servicios" },
+  { icono: "🔧", titulo: "Engrase y revisado", sub: "Servicio en nuestro taller",   enlace: "nosotros.html#servicios" },
+  { icono: "📄", titulo: "Trámites de placa",  sub: "Te ayudamos con el trámite",   enlace: "nosotros.html#servicios" },
+  { icono: "🔋", titulo: "Baterías",           sub: "Para tu auto",                 enlace: "productos.html?cat=baterias" },
+  { icono: "💡", titulo: "Bombillos",          sub: "Halógenos y LED",              enlace: "productos.html?cat=bombillos" },
+  { icono: "🔌", titulo: "Alternadores",       sub: "Reguladores, balineras, brochas", enlace: "productos.html?cat=reguladores" },
+  { icono: "⚙️", titulo: "Motor de arranque",  sub: "Porta brochas",                enlace: "productos.html?cat=portabrochas" }
+];
+function iniciarFranja() {
+  const cont = document.getElementById("franjaIconos");
+  if (!cont) return;
+  cont.innerHTML = FRANJA.map(f => `<a class="franja-item" href="${f.enlace}"><span class="franja-ico">${f.icono}</span>
+    <span><b>${f.titulo}</b><small>${f.sub}</small></span></a>`).join("");
+}
+
+// ==========================================
+// CARRUSEL DE MARCAS (solo se desplaza, sin otra función)
+// Para agregar una marca: guarda el logo en imagenes/marcas/ y añade su ruta aquí
+// ==========================================
+const MARCAS = [
+  "castrol", "glade", "koyo", "mobil", "littletrees", "shell", "aer",
+  "pennzoil", "centroindustrial", "valvoline", "hankook", "abro", "amsoil", "toyo"
+].map(m => "imagenes/marcas/" + m + ".png");
+function iniciarMarcas() {
+  const carril = document.getElementById("marcasCarril");
+  if (!carril) return;
+  const tile = m => `<div class="marca-item" aria-hidden="true"><img src="${m}" alt=""></div>`;
+  carril.innerHTML = MARCAS.map(tile).join("") + MARCAS.map(tile).join("");   // duplicado para el bucle continuo
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Autorepuesto MC Tito - Inicio</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+<div class="topbar">
+  <span>📞 +507 6370-5353 &nbsp;|&nbsp; ✉️ ventas@mctito.com</span>
+  <span>Envíos a todo Panamá</span>
+</div>
+<header>
+  <div class="marca">
+    <a href="index.html" class="logo-img"><img src="imagenes/logo.png" alt="Logotipo Autorepuesto MC Tito"></a>
+    <div class="marca-texto">
+      <a href="index.html" class="logo"><span>Autorepuesto <b>MC Tito</b></span></a>
+      <div class="redes">
+        <a class="red" href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M13 19v-6h2l.4-2.4H13V9.2c0-.7.2-1.1 1.2-1.1h1.2V5.9c-.4 0-1-.1-1.800-.1-1.800 0-3 1.100-3 3.100v1.700H8.700V13h2v6z" fill="#fff"/></svg></a>
+        <a class="red" href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="6.500" y="6.500" width="11" height="11" rx="3.200" fill="none" stroke="#fff" stroke-width="1.600"/><circle cx="12" cy="12" r="2.700" fill="none" stroke="#fff" stroke-width="1.600"/><circle cx="15.300" cy="8.700" r=".9" fill="#fff"/></svg></a>
+        <a class="red" href="https://wa.me/50763705353" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 5.800a6.200 6.200 0 0 0-5.300 9.400L5.800 18.200l3.100-.8A6.200 6.200 0 1 0 12 5.800z" fill="none" stroke="#fff" stroke-width="1.500" stroke-linejoin="round"/><path d="M9.800 9.300c.2 2 1.900 3.700 3.900 3.900l.9-.9-1.300-.8-.6.5c-.7-.3-1.300-.9-1.600-1.600l.5-.6-.8-1.300z" fill="#fff"/></svg></a>
+        <a class="red" href="https://tiktok.com" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M12.800 6v8.200a2 2 0 1 1-2-2" fill="none" stroke="#fff" stroke-width="1.700" stroke-linecap="round"/><path d="M12.800 6c.2 1.600 1.200 2.600 2.800 2.800" fill="none" stroke="#fff" stroke-width="1.700" stroke-linecap="round"/></svg></a>
+      </div>
+    </div>
+  </div>
+  <div class="menu-cat">
+    <button type="button" class="btn-cat">☰ Categorías</button>
+    <div class="lista-cat"></div>
+  </div>
+  <form id="busquedaInicio" class="busqueda">
+    <input type="text" id="textoInicio" placeholder="Buscar productos..." aria-label="Buscar productos">
+    <button type="submit">🔍</button>
+  </form>
+  <a href="carrito.html" class="carrito-link">🛒 Carrito <span id="contadorCarrito">0</span></a>
+</header>
+<nav>
+  <a href="index.html">Inicio</a>
+  <a href="productos.html">Tienda</a>
+  <a href="productos.html?cat=ofertas">🔥 Ofertas</a>
+  <a href="referencias.html">Referencias</a>
+  <a href="nosotros.html">Nosotros</a>
+  <a href="carrito.html">Mi carrito</a>
+  <a href="contacto.html">Contacto</a>
+</nav>
+<section class="contenedor portada">
+  <aside class="menu-lateral">
+    <div class="menu-titulo">▦ Nuestras Categorías</div>
+    <ul id="listaMenu"></ul>
+  </aside>
+  <div class="carrusel" id="carrusel" aria-label="Promociones">
+  <div class="slides">
+    <a class="slide s1" href="productos.html">
+      <div><h2>Repuestos y accesorios para tu vehículo</h2><p>Todo en un solo lugar, con precios en balboas.</p><span class="boton">Ver productos</span></div>
+    </a>
+    <a class="slide s2" href="index.html#ofertas">
+      <div><h2>Ofertas de la semana</h2><p>Descuentos en baterías, aceites y más.</p><span class="boton">Ver ofertas</span></div>
+    </a>
+    <a class="slide s3" href="productos.html?cat=baterias">
+      <div><h2>Baterías para auto</h2><p>Energía confiable para tu vehículo.</p><span class="boton">Ver baterías</span></div>
+    </a>
+  </div>
+  <button class="flecha ant" aria-label="Anterior">‹</button>
+  <button class="flecha sig" aria-label="Siguiente">›</button>
+  <div class="puntos"></div>
+</div>
+</section>
+
+<section class="contenedor marcas" aria-label="Marcas que nos surten">
+  <div class="marcas-pista"><div class="marcas-carril" id="marcasCarril"></div></div>
+</section>
+
+<section class="contenedor franja" aria-label="Servicios y productos">
+  <div class="franja-iconos" id="franjaIconos"></div>
+</section>
+
+<section class="contenedor">
+  <h2>Categorías</h2>
+  <div class="categorias" id="gridCategorias"></div>
+</section>
+
+<section class="contenedor">
+  <h2>🔥 Ofertas de la semana</h2>
+  <div class="productos" id="ofertas"></div>
+</section>
+
+<section class="contenedor">
+  <h2>Productos destacados</h2>
+  <div class="productos" id="destacados"></div>
+</section>
+
+<section class="contenedor info">
+  <h2>Contacto</h2>
+  <p>📍 Capira, Panamá Oeste &nbsp; 📞 +507 6370-5353 &nbsp; ✉️ ventas@mctito.com</p>
+  <p>🕒 Lunes a sábado: 8:00 a.m. – 6:30 p.m. &nbsp;|&nbsp; Domingos: 8:00 a.m. – 2:00 p.m.</p>
+</section>
+<footer>
+  <div class="pie">
+    <div><h4>Autorepuesto MC Tito</h4><p>Mecánica General | Diagnóstico | Reparación.<br>Repuestos y accesorios para auto. Proyecto educativo de la Universidad de Panamá.</p></div>
+    <div><h4>Enlaces</h4><p><a href="productos.html">Tienda</a></p><p><a href="carrito.html">Carrito</a></p><p><a href="contacto.html">Contacto</a></p><p><a href="contacto.html#ubicacion">Ubicación</a></p><p><a href="nosotros.html">Nosotros</a></p></div>
+    <div><h4>Contacto</h4><p>📍 Capira, Panamá Oeste</p><p>📞 +507 6370-5353</p><p>🕒 Lun–Sáb: 8:00 a.m. – 6:30 p.m.</p><p>🕒 Domingos: 8:00 a.m. – 2:00 p.m.</p><p>✉️ ventas@mctito.com</p></div>
+  </div>
+  <p class="copy">&copy; 2026 Autorepuesto MC Tito - Proyecto educativo</p>
+</footer>
+<a class="whatsapp" href="https://wa.me/50763705353" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+<script src="js/funciones.js"></script>
+</body></html>
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Autorepuesto MC Tito - Nosotros</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+<div class="topbar">
+  <span>📞 +507 6370-5353 &nbsp;|&nbsp; ✉️ ventas@mctito.com</span>
+  <span>Envíos a todo Panamá</span>
+</div>
+<header>
+  <div class="marca">
+    <a href="index.html" class="logo-img"><img src="imagenes/logo.png" alt="Logotipo Autorepuesto MC Tito"></a>
+    <div class="marca-texto">
+      <a href="index.html" class="logo"><span>Autorepuesto <b>MC Tito</b></span></a>
+      <div class="redes">
+        <a class="red" href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M13 19v-6h2l.4-2.4H13V9.2c0-.7.2-1.1 1.2-1.1h1.2V5.9c-.4 0-1-.1-1.800-.1-1.800 0-3 1.100-3 3.100v1.700H8.700V13h2v6z" fill="#fff"/></svg></a>
+        <a class="red" href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="6.500" y="6.500" width="11" height="11" rx="3.200" fill="none" stroke="#fff" stroke-width="1.600"/><circle cx="12" cy="12" r="2.700" fill="none" stroke="#fff" stroke-width="1.600"/><circle cx="15.300" cy="8.700" r=".9" fill="#fff"/></svg></a>
+        <a class="red" href="https://wa.me/50763705353" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 5.800a6.200 6.200 0 0 0-5.300 9.400L5.800 18.200l3.100-.8A6.200 6.200 0 1 0 12 5.800z" fill="none" stroke="#fff" stroke-width="1.500" stroke-linejoin="round"/><path d="M9.800 9.300c.2 2 1.900 3.700 3.900 3.900l.9-.9-1.300-.8-.6.5c-.7-.3-1.300-.9-1.600-1.600l.5-.6-.8-1.300z" fill="#fff"/></svg></a>
+        <a class="red" href="https://tiktok.com" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M12.800 6v8.200a2 2 0 1 1-2-2" fill="none" stroke="#fff" stroke-width="1.700" stroke-linecap="round"/><path d="M12.800 6c.2 1.600 1.200 2.600 2.800 2.800" fill="none" stroke="#fff" stroke-width="1.700" stroke-linecap="round"/></svg></a>
+      </div>
+    </div>
+  </div>
+  <div class="menu-cat">
+    <button type="button" class="btn-cat">☰ Categorías</button>
+    <div class="lista-cat"></div>
+  </div>
+  <form id="busquedaInicio" class="busqueda">
+    <input type="text" id="textoInicio" placeholder="Buscar productos..." aria-label="Buscar productos">
+    <button type="submit">🔍</button>
+  </form>
+  <a href="carrito.html" class="carrito-link">🛒 Carrito <span id="contadorCarrito">0</span></a>
+</header>
+<nav>
+  <a href="index.html">Inicio</a>
+  <a href="productos.html">Tienda</a>
+  <a href="productos.html?cat=ofertas">🔥 Ofertas</a>
+  <a href="referencias.html">Referencias</a>
+  <a href="nosotros.html">Nosotros</a>
+  <a href="carrito.html">Mi carrito</a>
+  <a href="contacto.html">Contacto</a>
+</nav>
+<main class="contenedor">
+  <h1>Nosotros</h1>
+  <div class="nosotros-grid">
+    <article class="nosotros-texto">
+      <h2>Autorepuesto MC Tito: más de 20 años de experiencia</h2>
+      <p>Somos un autorepuesto con <strong>más de 20 años de experiencia</strong>. Contamos con <strong>taller</strong> y con una gran variedad de <strong>aceites y piezas</strong> para tu auto.</p>
+      <h3 id="servicios">Nuestros servicios</h3>
+      <ul class="servicios">
+        <li>📐 Alineamiento</li><li>🛢️ Cambio de aceite</li><li>🔧 Engrase</li><li>🔍 Revisado</li><li>📄 Trámites de placa</li>
+      </ul>
+      <h3>¿Dónde estamos?</h3>
+      <p>📍 Ubicados en Capira, frente al Cesarín, a un lado de Qué Locura.</p>
+      <h3>Horario</h3>
+      <p>🕒 Lunes a sábado: 8:00 a.m. – 6:30 p.m.</p>
+      <p>🕒 Domingos: 8:00 a.m. – 2:00 p.m.</p>
+      <a class="boton" href="contacto.html#ubicacion">Ver mapa y foto de la tienda</a>
+    </article>
+    <aside class="equipo">
+      <h2>Nuestro equipo de ventas</h2>
+      <div id="asistentesNosotros" class="equipo-grid"></div>
+    </aside>
+  </div>
+</main>
+<footer>
+  <div class="pie">
+    <div><h4>Autorepuesto MC Tito</h4><p>Mecánica General | Diagnóstico | Reparación.<br>Repuestos y accesorios para auto. Proyecto educativo de la Universidad de Panamá.</p></div>
+    <div><h4>Enlaces</h4><p><a href="productos.html">Tienda</a></p><p><a href="carrito.html">Carrito</a></p><p><a href="contacto.html">Contacto</a></p><p><a href="contacto.html#ubicacion">Ubicación</a></p><p><a href="nosotros.html">Nosotros</a></p></div>
+    <div><h4>Contacto</h4><p>📍 Capira, Panamá Oeste</p><p>📞 +507 6370-5353</p><p>🕒 Lun–Sáb: 8:00 a.m. – 6:30 p.m.</p><p>🕒 Domingos: 8:00 a.m. – 2:00 p.m.</p><p>✉️ ventas@mctito.com</p></div>
+  </div>
+  <p class="copy">&copy; 2026 Autorepuesto MC Tito - Proyecto educativo</p>
+</footer>
+<a class="whatsapp" href="https://wa.me/50763705353" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+<script src="js/funciones.js"></script>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Autorepuesto MC Tito - Productos</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+<div class="topbar">
+  <span>📞 +507 6370-5353 &nbsp;|&nbsp; ✉️ ventas@mctito.com</span>
+  <span>Envíos a todo Panamá</span>
+</div>
+<header>
+  <div class="marca">
+    <a href="index.html" class="logo-img"><img src="imagenes/logo.png" alt="Logotipo Autorepuesto MC Tito"></a>
+    <div class="marca-texto">
+      <a href="index.html" class="logo"><span>Autorepuesto <b>MC Tito</b></span></a>
+      <div class="redes">
+        <a class="red" href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M13 19v-6h2l.4-2.4H13V9.2c0-.7.2-1.1 1.2-1.1h1.2V5.9c-.4 0-1-.1-1.800-.1-1.800 0-3 1.100-3 3.100v1.700H8.700V13h2v6z" fill="#fff"/></svg></a>
+        <a class="red" href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="6.500" y="6.500" width="11" height="11" rx="3.200" fill="none" stroke="#fff" stroke-width="1.600"/><circle cx="12" cy="12" r="2.700" fill="none" stroke="#fff" stroke-width="1.600"/><circle cx="15.300" cy="8.700" r=".9" fill="#fff"/></svg></a>
+        <a class="red" href="https://wa.me/50763705353" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 5.800a6.200 6.200 0 0 0-5.300 9.400L5.800 18.200l3.100-.8A6.200 6.200 0 1 0 12 5.800z" fill="none" stroke="#fff" stroke-width="1.500" stroke-linejoin="round"/><path d="M9.800 9.300c.2 2 1.900 3.700 3.900 3.900l.9-.9-1.300-.8-.6.5c-.7-.3-1.300-.9-1.600-1.600l.5-.6-.8-1.300z" fill="#fff"/></svg></a>
+        <a class="red" href="https://tiktok.com" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M12.800 6v8.200a2 2 0 1 1-2-2" fill="none" stroke="#fff" stroke-width="1.700" stroke-linecap="round"/><path d="M12.800 6c.2 1.600 1.200 2.600 2.800 2.800" fill="none" stroke="#fff" stroke-width="1.700" stroke-linecap="round"/></svg></a>
+      </div>
+    </div>
+  </div>
+  <div class="menu-cat">
+    <button type="button" class="btn-cat">☰ Categorías</button>
+    <div class="lista-cat"></div>
+  </div>
+  <form id="busquedaInicio" class="busqueda">
+    <input type="text" id="textoInicio" placeholder="Buscar productos..." aria-label="Buscar productos">
+    <button type="submit">🔍</button>
+  </form>
+  <a href="carrito.html" class="carrito-link">🛒 Carrito <span id="contadorCarrito">0</span></a>
+</header>
+<nav>
+  <a href="index.html">Inicio</a>
+  <a href="productos.html">Tienda</a>
+  <a href="productos.html?cat=ofertas">🔥 Ofertas</a>
+  <a href="referencias.html">Referencias</a>
+  <a href="nosotros.html">Nosotros</a>
+  <a href="carrito.html">Mi carrito</a>
+  <a href="contacto.html">Contacto</a>
+</nav>
+<main class="contenedor">
+  <h1>Catálogo de productos</h1>
+  <div class="buscador">
+    <input type="text" id="buscador" placeholder="Buscar producto..." aria-label="Buscar producto">
+  </div>
+  <div class="filtros" id="filtros"></div>
+  <div class="productos" id="listaProductos"></div>
+  <p id="sinResultados" class="vacio" hidden>No encontramos productos con esa búsqueda. Prueba con otra palabra o categoría.</p>
+</main>
+<footer>
+  <div class="pie">
+    <div><h4>Autorepuesto MC Tito</h4><p>Mecánica General | Diagnóstico | Reparación.<br>Repuestos y accesorios para auto. Proyecto educativo de la Universidad de Panamá.</p></div>
+    <div><h4>Enlaces</h4><p><a href="productos.html">Tienda</a></p><p><a href="carrito.html">Carrito</a></p><p><a href="contacto.html">Contacto</a></p><p><a href="contacto.html#ubicacion">Ubicación</a></p><p><a href="nosotros.html">Nosotros</a></p></div>
+    <div><h4>Contacto</h4><p>📍 Capira, Panamá Oeste</p><p>📞 +507 6370-5353</p><p>🕒 Lun–Sáb: 8:00 a.m. – 6:30 p.m.</p><p>🕒 Domingos: 8:00 a.m. – 2:00 p.m.</p><p>✉️ ventas@mctito.com</p></div>
+  </div>
+  <p class="copy">&copy; 2026 Autorepuesto MC Tito - Proyecto educativo</p>
+</footer>
+<a class="whatsapp" href="https://wa.me/50763705353" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+<script src="js/funciones.js"></script>
+</body></html>
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Autorepuesto MC Tito - Referencias</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+<div class="topbar">
+  <span>📞 +507 6370-5353 &nbsp;|&nbsp; ✉️ ventas@mctito.com</span>
+  <span>Envíos a todo Panamá</span>
+</div>
+<header>
+  <div class="marca">
+    <a href="index.html" class="logo-img"><img src="imagenes/logo.png" alt="Logotipo Autorepuesto MC Tito"></a>
+    <div class="marca-texto">
+      <a href="index.html" class="logo"><span>Autorepuesto <b>MC Tito</b></span></a>
+      <div class="redes">
+        <a class="red" href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M13 19v-6h2l.4-2.4H13V9.2c0-.7.2-1.1 1.2-1.1h1.2V5.9c-.4 0-1-.1-1.800-.1-1.800 0-3 1.100-3 3.100v1.700H8.700V13h2v6z" fill="#fff"/></svg></a>
+        <a class="red" href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="6.500" y="6.500" width="11" height="11" rx="3.200" fill="none" stroke="#fff" stroke-width="1.600"/><circle cx="12" cy="12" r="2.700" fill="none" stroke="#fff" stroke-width="1.600"/><circle cx="15.300" cy="8.700" r=".9" fill="#fff"/></svg></a>
+        <a class="red" href="https://wa.me/50763705353" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 5.800a6.200 6.200 0 0 0-5.300 9.400L5.800 18.200l3.100-.8A6.200 6.200 0 1 0 12 5.800z" fill="none" stroke="#fff" stroke-width="1.500" stroke-linejoin="round"/><path d="M9.800 9.300c.2 2 1.900 3.700 3.900 3.900l.9-.9-1.300-.8-.6.5c-.7-.3-1.300-.9-1.600-1.600l.5-.6-.8-1.300z" fill="#fff"/></svg></a>
+        <a class="red" href="https://tiktok.com" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M12.800 6v8.200a2 2 0 1 1-2-2" fill="none" stroke="#fff" stroke-width="1.700" stroke-linecap="round"/><path d="M12.800 6c.2 1.600 1.200 2.600 2.800 2.800" fill="none" stroke="#fff" stroke-width="1.700" stroke-linecap="round"/></svg></a>
+      </div>
+    </div>
+  </div>
+  <div class="menu-cat">
+    <button type="button" class="btn-cat">☰ Categorías</button>
+    <div class="lista-cat"></div>
+  </div>
+  <form id="busquedaInicio" class="busqueda">
+    <input type="text" id="textoInicio" placeholder="Buscar productos..." aria-label="Buscar productos">
+    <button type="submit">🔍</button>
+  </form>
+  <a href="carrito.html" class="carrito-link">🛒 Carrito <span id="contadorCarrito">0</span></a>
+</header>
+<nav>
+  <a href="index.html">Inicio</a>
+  <a href="productos.html">Tienda</a>
+  <a href="productos.html?cat=ofertas">🔥 Ofertas</a>
+  <a href="referencias.html">Referencias</a>
+  <a href="nosotros.html">Nosotros</a>
+  <a href="carrito.html">Mi carrito</a>
+  <a href="contacto.html">Contacto</a>
+</nav>
+<main class="contenedor">
+  <h1>Referencias de balineras, crucetas y relays</h1>
+  <p class="nota-ref">Consulta rápida para saber si una pieza está en el inventario. Busca por código, código equivalente, medidas o voltios. Esta sección no muestra precios.</p>
+  <div class="filtros" id="tabsRef">
+    <button data-tipo="balinera" class="activo">⚙️ Balinera</button>
+    <button data-tipo="cruceta">✚ Cruceta</button>
+    <button data-tipo="rele">🔌 Relay</button>
+  </div>
+  <div class="buscador"><input type="text" id="refTexto" placeholder="Buscar por código, equivalente u observación..." aria-label="Buscar referencia"></div>
+  <div class="medidas" id="refMedidas"></div>
+  <div id="refEstado" class="ref-estado" role="status"></div>
+  <div class="tabla-scroll"><table class="ref-tabla" id="refTabla"></table></div>
+  <p class="nota-ref">Las observaciones con «verificar» vienen de anotaciones difíciles de leer en la libreta. El prefijo de algunas piezas (GUM / GUN) también debe confirmarse. Los dibujos de los relays son recortes de la libreta: tócalos para ampliarlos.</p>
+</main>
+<footer>
+  <div class="pie">
+    <div><h4>Autorepuesto MC Tito</h4><p>Mecánica General | Diagnóstico | Reparación.<br>Repuestos y accesorios para auto. Proyecto educativo de la Universidad de Panamá.</p></div>
+    <div><h4>Enlaces</h4><p><a href="productos.html">Tienda</a></p><p><a href="carrito.html">Carrito</a></p><p><a href="contacto.html">Contacto</a></p><p><a href="contacto.html#ubicacion">Ubicación</a></p><p><a href="nosotros.html">Nosotros</a></p></div>
+    <div><h4>Contacto</h4><p>📍 Capira, Panamá Oeste</p><p>📞 +507 6370-5353</p><p>🕒 Lun–Sáb: 8:00 a.m. – 6:30 p.m.</p><p>🕒 Domingos: 8:00 a.m. – 2:00 p.m.</p><p>✉️ ventas@mctito.com</p></div>
+  </div>
+  <p class="copy">&copy; 2026 Autorepuesto MC Tito - Proyecto educativo</p>
+</footer>
+<a class="whatsapp" href="https://wa.me/50763705353" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+<script src="js/funciones.js"></script>
+<script src="js/referencias.js"></script>
+</body>
+</html>
+
+// ==========================================
+// REFERENCIAS DE BALINERAS Y CRUCETAS (sin precios)
+// Para agregar una pieza, copia una línea y cambia sus datos.
+// Balinera: [código, M. afuera, M. adentro, altura, observación]
+// Cruceta:  [código, tapón, largo (tapón a tapón), clip, códigos equivalentes, observación]
+// ==========================================
+const balineras = [
+  ["600022","","","","Tachado en la libreta; sin medidas. Verificar."],
+  ["6000ZZ","26","10","8",""], ["6001","28","12","8",""], ["6002","32","15","9",""], ["6003","35","17","10",""],
+  ["6004","42","20","12",""], ["6005","47","25","12",""], ["6006","55","30","13",""], ["6007","62","35","14",""],
+  ["6072","19","7","6",""], ["6082","22","8","7",""], ["6092","24","9","7",""],
+  ["6200","30","10","9",""], ["6201","32","12","10",""], ["6202V","35","15","13",""],
+  ["6202LV","35","16","11","Verificar M. adentro (se lee 16)."],
+  ["62022RS","35","15","11","Código leído como 62022RS; verificar."],
+  ["6203","40","17","12",""], ["6204","47","20","14",""], ["6205","52","25","15",""], ["6206","62","30","16",""],
+  ["6207","72","35","17",""], ["6208","80","40","18",""],
+  ["63203","40","17","17½","Código leído como 63203; verificar."],
+  ["6801","21","12","5","Anotado en rojo."], ["696","15","6","5",""], ["695","13","5","5",""], ["624","13","4","5",""],
+  ["687","14","7","5",""], ["607","19","7","6",""],
+  ["608","22","8","7","Se lee 688 en la libreta; verificar código."],
+  ["609","24","9","7",""], ["628","24","8","8",""], ["629","26","9","8",""], ["688","16","8","5",""],
+  ["606","17","6","6",""], ["6901","24","12","6",""], ["6902","28","15","7",""], ["6903","30","17","7",""],
+  ["6803","26","17","5",""], ["698","19","8","6",""],
+  ["6801","21","7","5","Segunda anotación del 6801 con M. adentro 7; verificar."],
+  ["685","11","5","5",""], ["604","7","4","4","M. afuera se lee 7; verificar."],
+  ["6800","19","10","5",""], ["686","13","6","5",""], ["689","17","9","5",""],
+  ["6300","35","10","11",""], ["6301","37","12","12",""], ["6302","42","15","13",""],
+  ["6303","47","17","14","Anotación al lado: B17-102 DSB."],
+  ["6304","52","20","15",""], ["6305","62","25","17",""], ["6306","72","30","19",""], ["6307","80","35","21",""],
+  ["6308","90","40","23",""], ["697","17","7","5",""], ["625","16","5","5",""],
+  ["626","","","","Sin medidas anotadas."], ["6900","","","","Sin medidas anotadas."],
+  ["R-10","","40","15","Datos incompletos (falta M. afuera); verificar."],
+  ["6008","68","","","Faltan M. adentro y altura."]
+];
+
+const crucetas = [
+  // Página 1
+  ["GUM-73","27","82","Ext","",""], ["GUM-75","32","102","Ext","","Notas en naranja ilegibles."],
+  ["GUM-81","25","64/66","Ext","TM-181",""], ["GUM-84","26","67","Ext","",""],
+  ["GUM-86","28.4/5","78","Ext","","Tapón se lee 28.4/5; verificar."], ["GUM-87","30","79","Ext","",""],
+  ["GUM-88","25","76","Ext","",""], ["GUM-89","22","68","Ext","",""],
+  ["GUM-91","25","77/8","Ext","TM-191","Largo se lee 77/8; verificar."], ["GUM-93","30","84.5","Int","",""],
+  ["37126-01525","27","74","Int","",""], ["315","27.4","83","Int","","Hay otra 315 con 27 x 92 Ext."],
+  ["CHK-12","27","78","Ext","",""], ["GUN-99","30","102","Int","TM-199 / UJ-6",""],
+  // Página 2
+  ["GUS-6","20","60","Ext","",""], ["TMZ-110","22.4","57","Int","GUMZ-10 / 3919-89-251",""],
+  ["TS-106","20","59","Ext","GUS-6 / 27200-60511",""], ["TS-102","20","56","Int","GUS-2 / 27100-67000",""],
+  ["TMZ-107","25","65","Int","GUMZ-7 / 0254-25-060",""], ["GUMZ-3","32","90/89","Int","",""],
+  ["GUMZ-6","28","80/81","Int","",""], ["GUMZ-7","25","65","Int","",""],
+  ["GUMZ-9","26.4","71/74","Int","","Anotado en naranja: K-2700."], ["GUSR-3","28","82","Int","",""],
+  ["GU-1210","27","62","Ext","",""], ["GU-1000","27","82","Ext","",""], ["GUMZ-10","22.5","57","Int","",""],
+  ["GUSR-3","29","80","Ext","","Segunda anotación de GUSR-3; verificar código."],
+  ["GUHO-2","25","65","Ext","","Código leído como GUHO-2; verificar."],
+  ["GUMZ-15","27","82","Ext","5A67-2506 X-5","Código leído como GUMZ-15; verificar."],
+  ["GUK-12","27","80","Ext","TK-2780 / 49140-43002",""],
+  // Página 3
+  ["GUIS-51","24","62","Ext","1-9-37300-017-0",""],
+  ["GUIS-52","29","77","Int","","Nota naranja: KB 92 Terrano (verificar)."],
+  ["GUIS-52","29","79","Int","8-94238-930-1 / TIS152","Segunda anotación de GUIS-52. Nota naranja: KB 92 Terrano (verificar)."],
+  ["GUIS-56","24","62","Ext","5-37300-019-0 / TIS156",""], ["GUIS-71","29","78","Int","8-94180-697-0 / TIS171",""],
+  ["GUIS-74","29","98","Int ½","8-97945-102-0 / 2227","Nota naranja: Dmax 2007 4x4 (verificar)."],
+  ["GUD-84","27","72","Int","37126-01625","Notas naranja: Frontier 2014, Terrano (verificar)."],
+  ["GUD-84","28","81","Ext","04371-87303","Segunda anotación de GUD-84."],
+  ["GU-500","24","61","Ext","23-0061 / US 12461 / T500",""], ["5-92X","24.5","59","Int","EM 59210",""],
+  ["341","24","63","Ext","",""], ["398","25","65","Int","","Notas naranja: Isuzu y Frontier 4x4 (ilegibles; verificar)."],
+  ["GUD-87","28","84","Ext","04371-87303",""], ["GUIS-63","22","60","Ext","",""], ["387","29","80","Int","",""],
+  ["390","26","77","Int","",""], ["372","27/28.5","82/94","Int/Ext","",""],
+  ["5345","28.5","93","Int","","Código leído como 5345; verificar."], ["427","30","107","Int","",""],
+  ["330","30","107","Ext","",""], ["331","30","93","Ext","",""],
+  ["315","27","92","Ext","","Hay otra 315 con 27.4 x 83 Int."],
+  // Página 4
+  ["GUN-27","25","64","Int","37125-14627 / TN127","Nota naranja: Frontier 4x4 D22 2007, diferencial (verificar)."],
+  ["GUN-26","24","61","Ext","",""], ["GUN-28","20","57/8","Int","","Largo se lee 57/8; verificar."],
+  ["GUN-29","28","81","Int","","Notas naranja: Frontier 4x4 2001-2006, diferencial; Terrano (verificar)."],
+  ["GUN-34","26","82","Int","",""],
+  ["GUN-46","27","72","Int","11494 / TN-146","Notas naranja: Frontier 2010, Terrano (verificar)."],
+  ["TN-46","27","75","Int","","Código leído como TN-46; verificar."],
+  ["GUN-47","27","82","Ext","TN-147 / 40825 / TN152N / GUM-52","Nota naranja: YD25 2014 Terrano (verificar)."],
+  ["GUN-48","27","82","Ext","37125-7F025",""],
+  ["GUS-1","25","64","Int","","Nota naranja: Frontier 4x4 D22 (verificar)."], ["GUS-2","20","57","Int","",""],
+  ["GUS-7","25","64","Ext","",""], ["TN-130","30","92","Ext","","Nota naranja: RAV4 4x4 trasero 2022 (verificar)."],
+  ["TT-127","28.5","82","Int","","Nota naranja: Hilux 3L 2001 4x4 (verificar)."],
+  ["TT-112","26","79","Int","04371-30011",""], ["TT-121","29","77","Int","","Nota naranja: Hiace diferencial (verificar)."],
+  ["GUM-50","27","75","Ext","TN-150",""],
+  // Página 5
+  ["ST-1640","16","44","Ext","",""], ["ST-1540","15","41/43","Ext","",""], ["ST-1536","15","38/40","Ext","",""],
+  ["Cartucho","35","106","Ext","","Anotada como «Cartucho» en la libreta."], ["8-97080-505-0","35","107","Ext","",""],
+  ["GUIS-66","33","94","Ext","",""], ["358","35","127","Ext","",""],
+  ["WA90XP","41.3","126","Ext","","Código leído como WA90XP; verificar."],
+  ["905","40","145","Ext con tornillos","","Cruceta especial de 8 pines."],
+  ["5-2748","48","146","Plano ext con tornillos","","Cruceta especial de 8 pines."],
+  ["359","41","140","Ext","","Último dígito difícil de leer; verificar."], ["333","47.4","144","Ext Pin 8","",""],
+  ["9026216","25","64","Ext","","Chevrolet N300."],
+  // Página 6
+  ["GUT-11","20","57","Ext","",""], ["GUT-12","26","81/80","Int","",""], ["GUT-13","26","83","Int","",""],
+  ["GUT-14","28.5","80","Ext","",""], ["GUT-20","32","92/93/94","Int","TT-120","Notas naranja ilegibles."],
+  ["GUT-21","29","77","Int","TT-121","Hay un número tachado en el largo; notas naranja ilegibles."],
+  ["GUT-23","29","78","Int","",""], ["GUT-25","27","86","Int","04371-04010",""],
+  ["GUT-29","28.6","78","Int","04371-35090",""], ["GUT-29","27","93","Ext","04371-04030","Segunda anotación de GUT-29."],
+  ["GUT-32","30","92","Ext","TT-132",""],
+  ["GUT-25","27","83","Int","1-04371-25050","Segunda anotación de GUT-25."],
+  ["GUN-34","25","80","Int","","Segunda anotación de GUN-34 (otra: 26 x 82 Int)."],
+  ["351","35","107","Ext","",""], ["354","27","92","Ext","","Nota naranja ilegible."], ["369","27","82","Ext","",""],
+  ["GUT-21","29","77","Int","04371-0K060",""], ["GUT-21","29","77","Int","04371-35020",""],
+  ["GUT-21","29","77","Int","8-97942-845-1",""], ["8-97943-042-1","29","96","Int","",""]
+];
+
+// Relay / relé / regulador: [modelo, otras descripciones, voltios, amperios, dibujo, observación]
+// Los dibujos son recortes de la libreta (carpeta imagenes/relay/).
+const reles = [
+  ["WR714", "90987-04002 / 056700-8160 / 6780 / 6700", "", "", "imagenes/relay/relay_01.png", ""],
+  ["THS604", "81980-97201 / 08650-4301", "", "", "imagenes/relay/relay_02.png", "Terminales B, L, E."],
+  ["WR710", "88263-32070 / 15700-1400 / LR706J / 90080-87009", "", "", "imagenes/relay/relay_03.png", "Anotado en naranja: LR706J y 90080-87009."],
+  ["ST-01282", "38860-76F01", "", "", "imagenes/relay/relay_04.png", "Anotado: «Bajo»."],
+  ["THR172", "95224-2D000", "", "", "imagenes/relay/relay_05.png", ""],
+  ["LR706", "90987-02012 / 156700-0870", "", "", "imagenes/relay/relay_06.png", ""],
+  ["THR706 BV", "85920-2660 / 156700-2310", "24", "", "imagenes/relay/relay_07.png", "Anotado: 24V."],
+  ["WR901A", "MB141967", "", "", "imagenes/relay/relay_08.png", ""],
+  ["MB183865", "", "", "", "imagenes/relay/relay_09.png", ""],
+  ["90987-02004", "056700-4810", "", "", "imagenes/relay/relay_10.png", ""],
+  ["THR711", "90987-02004 / 056700-4810 / 5260", "", "", "imagenes/relay/relay_11.png", ""],
+  ["WR903A", "51558-40160", "", "", "imagenes/relay/relay_12.png", "Equivalente se lee 51558-40160; verificar."],
+  ["THR708", "90987-03001 / 056700-4670", "", "", "imagenes/relay/relay_13.png", ""],
+  ["MB338226", "S307", "", "", "imagenes/relay/relay_14.png", "Terminales B, E, C, L."],
+  ["S201", "25730-30A01 / 25731-89960", "", "", "imagenes/relay/relay_15.png", "Terminales B, L, E."],
+  ["S701", "81980-12070", "", "", "imagenes/relay/relay_16.png", "Terminales E, L, B."],
+  ["LR106", "86530-20070", "", "", "imagenes/relay/relay_17.png", ""],
+  ["S704", "81981-02010 / 066500-4530", "", "", "imagenes/relay/relay_18.png", "Terminales E, L, B."],
+  ["WR202", "8-94218-497-0 / 25230-C9900/05", "", "", "imagenes/relay/relay_19.png", ""],
+  ["WR203", "25230-C9973", "", "", "imagenes/relay/relay_20.png", ""],
+  ["THR722", "90080-87015", "", "", "imagenes/relay/relay_21.png", ""],
+  ["THR720", "28300-46010 / 056800-1340", "", "", "imagenes/relay/relay_22.png", ""],
+  ["THR718", "85925-17010", "", "", "imagenes/relay/relay_23.png", ""],
+  ["LR1300", "90987-04010", "", "", "imagenes/relay/relay_24.png", "Sección «Delay»."],
+  ["THR707", "90980-87016 / 156700-1270", "", "", "imagenes/relay/relay_25.png", "Sección «Delay». Anotado en naranja: «no hay»."],
+  ["S701", "", "", "", "imagenes/relay/relay_26.png", "Sección «Delay». Dibujo anotado «sin descripción S701»."],
+  ["THR704", "28300-10020", "", "", "imagenes/relay/relay_27.png", "Sección «Delay»."],
+  ["THR904A", "90987-02026", "", "", "imagenes/relay/relay_28.png", "Sección «Delay»."],
+  ["LR1300", "90987-04010 / LR1223A", "", "", "imagenes/relay/relay_29.png", "Sección «Delay». LR1223A anotado en naranja."],
+  ["90987-01004", "", "24", "", "imagenes/relay/relay_30.png", "Sección «Delay». Anotado: 24V."],
+  ["MB-141967", "", "", "", "imagenes/relay/relay_31.png", "Sección «Delay»."],
+  ["THR709", "09987-01003 / 01001", "", "", "imagenes/relay/relay_32.png", "Sección «Delay». Se lee 09987; verificar."],
+  ["LR705", "MB141967", "", "", "imagenes/relay/relay_33.png", "Sección «Delay»."],
+  ["LR705J", "1207865", "", "", "imagenes/relay/relay_34.png", "Sección «Delay»."],
+  ["S703", "8198-22070", "", "", "imagenes/relay/relay_35.png", "Sección «Delay». Se lee «S703 L5»; verificar. Terminales L, E."],
+  ["95550-39000", "THS113", "", "", "imagenes/relay/relay_36.png", "Sección «Delay». Terminales B, L, E."],
+  ["2255", "LR134-12 / 5P 12V 40Amp", "12", "30", "imagenes/relay/relay_37.png", "5 pines: 30, 85, 86, 87 y 87a."],
+  ["2242", "LR136-12 / 4P 12V 40Amp", "12", "30", "imagenes/relay/relay_38.png", "4 pines: 30, 85, 86 y 87."],
+  ["2142", "", "12", "30", "imagenes/relay/relay_39.png", "4 pines: 30, 85, 86 y 87."],
+  ["LR139-40T", "", "12", "40", "imagenes/relay/relay_40.png", "5 pines. Transparente."],
+  ["LR139-80T", "", "12", "80", "imagenes/relay/relay_41.png", "5 pines. Transparente."],
+  ["LR136-24", "", "24", "40", "imagenes/relay/relay_42.png", "4 pines."],
+  ["81980-22060", "", "", "", "", "Sin dibujo en la libreta."],
+  ["90987-02007", "", "24", "", "imagenes/relay/relay_44.png", "Anotado: 24V."],
+  ["8-94112-9110", "MR5L205B1", "", "", "imagenes/relay/relay_45.png", ""],
+  ["DR-035P", "", "24", "", "imagenes/relay/relay_46.png", "Anotado: 24V."],
+  ["S307", "", "", "", "imagenes/relay/relay_47.png", "Terminales B, E, C, L."],
+  ["TH-S707", "", "24", "", "imagenes/relay/relay_48.png", "Tachado en la libreta. Anotado: 24V."],
+  ["3BT-1M", "", "", "", "imagenes/relay/relay_49.png", ""],
+  ["TH-S707", "81980-37011 / 066500-3680", "24", "", "imagenes/relay/relay_50.png", "Terminales L, E, B. Anotado: 24V."],
+  ["ST-01167", "LA10-67-740 / LR1167", "12", "", "imagenes/relay/relay_51.png", "DC 12V. Anotado: Mazda, Ford."],
+  ["THR313", "MC856359", "", "", "imagenes/relay/relay_52.png", ""],
+  ["(sin código)", "", "", "", "imagenes/relay/relay_53.png", "Dibujo sin modelo escrito en la libreta."],
+  ["THR711V", "90987-02005", "24", "", "imagenes/relay/relay_54.png", "Anotado: 24V."],
+  ["WR204", "25230-C9970/80", "", "", "imagenes/relay/relay_55.png", ""],
+  ["TH-S307", "MB338226", "", "", "imagenes/relay/relay_56.png", ""],
+  ["TH-S707", "81980-60010 / 81980-37011", "", "", "imagenes/relay/relay_57.png", "Terminales B, E, L."],
+  ["THR313", "MC856359", "", "", "imagenes/relay/relay_58.png", ""],
+  ["W-R201", "8-94248-9890", "", "", "imagenes/relay/relay_59.png", ""],
+  ["85940-28010", "", "", "", "imagenes/relay/relay_60.png", ""],
+  ["28300-18010", "056700-7400", "", "", "imagenes/relay/relay_61.png", ""],
+  ["8-94248-161-0", "", "", "", "imagenes/relay/relay_62.png", ""],
+  ["TH-R706 P4", "95220-38000", "", "", "", "Sin dibujo en la libreta."],
+  ["81980-36010", "", "", "", "imagenes/relay/relay_64.png", ""]
+];
+
+// ==========================================
+// BUSCADOR DE REFERENCIAS
+// ==========================================
+document.addEventListener("DOMContentLoaded", () => {
+  const tabla = document.getElementById("refTabla");
+  if (!tabla) return;
+  let tipo = "balinera";
+  const e = v => escapar(String(v == null ? "" : v));
+  const raya = v => v ? e(v) : "—";
+  const CFG = {
+    balinera: { datos: balineras, idx: [1, 2, 3], medidas: ["M. afuera", "M. adentro", "Altura"],
+                cols: ["Código", "M. afuera", "M. adentro", "Altura", "Observación"],
+                celdas: f => [e(f[0]), raya(f[1]), raya(f[2]), raya(f[3]), e(f[4])], texto: f => f.join(" ") },
+    cruceta:  { datos: crucetas, idx: [1, 2], medidas: ["Tapón", "Largo (tapón a tapón)"],
+                cols: ["Código", "Tapón", "Largo", "Clip", "Códigos equivalentes", "Observación"],
+                celdas: f => [e(f[0]), raya(f[1]), raya(f[2]), raya(f[3]), e(f[4]), e(f[5])], texto: f => f.join(" ") },
+    rele:     { datos: reles, idx: [2, 3], medidas: ["Voltios", "Amperios"],
+                cols: ["Modelo", "Otras descripciones", "Voltios", "Amperios", "Dibujo", "Observación"],
+                celdas: f => [e(f[0]), e(f[1]), f[2] ? e(f[2]) + " V" : "—", f[3] ? e(f[3]) + " A" : "—",
+                              f[4] ? `<img class="ref-dib" src="${f[4]}" alt="Dibujo del ${e(f[0])}" loading="lazy" title="Toca para ampliar">` : "—", e(f[5])],
+                texto: f => [f[0], f[1], f[2], f[3], f[5]].join(" ") }
+  };
+  const norm = t => String(t || "").toLowerCase().replace(/[^a-z0-9.]/g, "");
+  const partes = v => String(v || "").split("/").map(x => x.trim()).filter(Boolean);
+  const coincide = (valor, buscado) => !buscado || partes(valor).some(n => n === buscado || parseFloat(n) === parseFloat(buscado));
+
+  function dibujarFiltros() {
+    const c = CFG[tipo];
+    let h = c.medidas.map(m => `<label>${m}<input type="text" inputmode="decimal" class="f-med" placeholder="Ej: ${tipo === "rele" ? (m === "Voltios" ? "12" : "30") : "30"}"></label>`).join("");
+    if (tipo === "cruceta") h += '<label>Clip<select id="refClip"><option value="">Todos</option><option value="int">Int</option><option value="ext">Ext</option></select></label>';
+    document.getElementById("refMedidas").innerHTML = h;
+  }
+  function pintar() {
+    const c = CFG[tipo];
+    const q = norm(document.getElementById("refTexto").value);
+    const med = [...document.querySelectorAll(".f-med")].map(i => i.value.trim());
+    const clipSel = document.getElementById("refClip");
+    const clip = clipSel ? clipSel.value : "";
+    const lista = c.datos.filter(f =>
+      (!q || norm(c.texto(f)).includes(q)) &&
+      c.idx.every((k, i) => coincide(f[k], med[i])) &&
+      (!clip || f[3].toLowerCase().includes(clip)));
+    const hay = lista.length > 0;
+    const estado = document.getElementById("refEstado");
+    estado.className = "ref-estado " + (hay ? "ok" : "no");
+    estado.textContent = hay
+      ? `✅ En inventario: ${lista.length} resultado(s) de ${c.datos.length}.`
+      : "❌ No aparece en el inventario de referencias.";
+    tabla.innerHTML = hay
+      ? `<thead><tr>${c.cols.map(x => `<th>${x}</th>`).join("")}<th>Estado</th></tr></thead><tbody>` +
+        lista.map(f => `<tr>${c.celdas(f).map(x => `<td>${x}</td>`).join("")}<td><span class="badge-ok">En inventario</span></td></tr>`).join("") + "</tbody>"
+      : "";
+  }
+  document.getElementById("tabsRef").addEventListener("click", ev => {
+    const b = ev.target.closest("button");
+    if (!b) return;
+    tipo = b.dataset.tipo;
+    document.querySelectorAll("#tabsRef button").forEach(x => x.classList.toggle("activo", x === b));
+    document.getElementById("refTexto").value = "";
+    dibujarFiltros();
+    pintar();
+  });
+  document.getElementById("refTexto").addEventListener("input", pintar);
+  document.getElementById("refMedidas").addEventListener("input", pintar);
+  // Ampliar el dibujo al tocarlo (se cierra con ✕, fuera de la ventana o Esc)
+  tabla.addEventListener("click", ev => {
+    const im = ev.target.closest(".ref-dib");
+    if (!im) return;
+    const fondo = document.createElement("div");
+    fondo.className = "modal-fondo";
+    fondo.id = "modalProducto";
+    fondo.innerHTML = `<div class="vista vista-dib"><button type="button" class="vp-cerrar" aria-label="Cerrar">✕</button>
+      <img src="${im.getAttribute("src")}" alt="${e(im.alt)}"><p><strong>${e(im.alt)}</strong></p></div>`;
+    document.body.appendChild(fondo);
+    fondo.addEventListener("click", x => { if (x.target === fondo || x.target.closest(".vp-cerrar")) fondo.remove(); });
+  });
+  dibujarFiltros();
+  pintar();
+});
+
+
+
+
+
+
+
+
+
+
+
+
+
+      
